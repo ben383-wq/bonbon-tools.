@@ -1,1 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171827">
+<title>BonBon – הכלים שלך</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10111c;color:#f7f7fb;font-family:Arial,sans-serif}
+header{padding:30px 20px 25px;background:linear-gradient(135deg,#252944,#171827)}
+.logo{font-size:32px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ff987c}
+header p{color:#c4c5d2;margin-bottom:0;font-size:14px}
+main{max-width:760px;margin:auto;padding:20px 15px 50px}
+h2{font-size:21px;margin:10px 0 15px}
+.intro{color:#b9bac8;line-height:1.7;font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.card{background:#1c1e2d;border:1px solid #303246;border-radius:17px;padding:17px;min-height:125px}
+.card .emoji{font-size:27px}
+.card h3{margin:12px 0 6px;font-size:16px}
+.card p{margin:0;color:#aeb0c0;font-size:12px;line-height:1.5}
+.tool{background:#1c1e2d;border:1px solid #34364a;border-radius:18px;padding:18px;margin:15px 0}
+.tool h3{margin-top:0;font-size:19px}
+input,select{width:100%;padding:13px;margin:8px 0;background:#111320;border:1px solid #44465b;border-radius:10px;color:white;font-size:15px}
+button{width:100%;padding:14px;border:0;border-radius:11px;background:#ff987c;color:#241b20;font-size:16px;font-weight:bold;margin-top:10px;cursor:pointer}
+button:disabled{opacity:.5}
+.result{margin-top:12px;color:#bdf3ce;font-size:14px;line-height:1.6;overflow-wrap:anywhere}
+.small{font-size:12px;color:#aeb0c0;line-height:1.6}
+footer{text-align:center;color:#85879b;padding:25px;font-size:12px}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:13px}}
+</style>
+</head>
+<body>
 
+<header>
+ <div class="logo">Bon<span>Bon</span> ✦</div>
+ <p>כל הכלים החכמים שלך. במקום אחד.</p>
+</header>
+
+<main>
+ <h2>ברוכים הבאים ל-BonBon</h2>
+ <p class="intro">ארגז הכלים הדיגיטלי שלך. כיווץ תמונות, יצירת קובצי וידאו וכלים שימושיים נוספים – פשוט, מהיר ונוח.</p>
+
+ <div class="grid">
+  <div class="card"><div class="emoji">🖼️</div><h3>כיווץ תמונות</h3><p>הקטנת משקל ושמירה על איכות.</p></div>
+  <div class="card"><div class="emoji">🎬</div><h3>וידאו ל-HTML</h3><p>הכנסת סרטון לתוך קובץ HTML יחיד.</p></div>
+  <div class="card"><div class="emoji">📄</div><h3>כלי PDF</h3><p>בדרך לפיתוח.</p></div>
+  <div class="card"><div class="emoji">📦</div><h3>קובצי ZIP</h3><p>בדרך לפיתוח.</p></div>
+ </div>
+
+ <section class="tool">
+  <h3>🖼️ כיווץ תמונות</h3>
+  <p class="small">בחר תמונה, קבע איכות והורד גרסה קלה יותר.</p>
+  <input type="file" id="images" accept="image/*" multiple>
+  <label class="small">איכות התמונה</label>
+  <select id="quality">
+   <option value="0.9">גבוהה מאוד</option>
+   <option value="0.8" selected>גבוהה – מומלץ</option>
+   <option value="0.65">חיסכון גדול במשקל</option>
+  </select>
+  <button onclick="compressImages()">כווץ תמונות</button>
+  <div id="imageResult" class="result"></div>
+ </section>
+
+ <section class="tool">
+  <h3>🎬 הפיכת סרטון לקובץ HTML</h3>
+  <p class="small">בחר סרטון ויצור קובץ HTML עצמאי שבתוכו הסרטון. הקובץ יהיה גדול יותר מהסרטון המקורי. מומלץ להתחיל בסרטון קטן לבדיקה.</p>
+  <input type="file" id="video" accept="video/*">
+  <button id="videoButton" onclick="makeVideo()">צור קובץ HTML</button>
+  <div id="videoResult" class="result"></div>
+ </section>
+
+ <p class="small">🔒 העיבוד מתבצע בדפדפן שלך. הקבצים אינם נשלחים לשרת שלנו.</p>
+</main>
+
+<footer>BonBon © 2026 · הכלים שלך, בדרך שלך.</footer>
+
+<script>
+async function compressImages(){
+ const files=[...document.getElementById('images').files];
+ const quality=Number(document.getElementById('quality').value);
+ const result=document.getElementById('imageResult');
+ if(!files.length){result.textContent='בחר קודם תמונה.';return;}
+ result.textContent='מעבד תמונות...';
+ let done=0;
+ for(const file of files){
+  try{
+   const img=new Image();
+   const url=URL.createObjectURL(file);
+   await new Promise((resolve,reject)=>{
+    img.onload=resolve;img.onerror=reject;img.src=url;
+   });
+   const canvas=document.createElement('canvas');
+   canvas.width=img.naturalWidth;
+   canvas.height=img.naturalHeight;
+   canvas.getContext('2d').drawImage(img,0,0);
+   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+   URL.revokeObjectURL(url);
+   if(!blob)throw new Error('לא ניתן לכווץ את התמונה');
+   const link=document.createElement('a');
+   const name=file.name.replace(/\.[^.]+$/,'');
+   const downloadUrl=URL.createObjectURL(blob);
+   link.href=downloadUrl;
+   link.download=name+'-bonbon.jpg';
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+   setTimeout(()=>URL.revokeObjectURL(downloadUrl),30000);
+   done++;
+  }catch(e){console.error(e);}
+ }
+ result.textContent='הסתיים! '+done+' מתוך '+files.length+' תמונות עובדו. בדוק את תיקיית ההורדות.';
+}
+
+function makeVideo(){
+ const file=document.getElementById('video').files[0];
+ const result=document.getElementById('videoResult');
+ const button=document.getElementById('videoButton');
+ if(!file){result.textContent='בחר קודם סרטון.';return;}
+ if(file.size>300*1024*1024){
+  result.textContent='הסרטון גדול מ-300MB. בשלב זה מומלץ לבדוק עם סרטון קטן יותר, כי קבצים גדולים עלולים לגרום לקריסה בדפדפן.';
+  return;
+ }
+ button.disabled=true;
+ result.textContent='מכין את הקובץ... אין לסגור את הדף.';
+ const reader=new FileReader();
+ reader.onload=()=>{
+  try{
+   const html='<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>הסרטון שלי</title><style>body{margin:0;background:#111;color:white;font-family:Arial;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:15px;box-sizing:border-box}h2{font-size:20px}video{width:100%;max-width:900px;max-height:80vh;background:#000;border-radius:12px}</style></head><body><h2>הסרטון שלי</h2><video controls playsinline preload="metadata" src="'+reader.result+'"></video></body></html>';
+   const blob=new Blob([html],{type:'text/html;charset=utf-8'});
+   const url=URL.createObjectURL(blob);
+   const a=document.createElement('a');
+   a.href=url;a.download='BonBon-video.html';
+   document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   result.textContent='הקובץ נוצר! בדוק את תיקיית ההורדות.';
+  }catch(e){result.textContent='אירעה שגיאה ביצירת הקובץ.';}
+  button.disabled=false;
+ };
+ reader.onerror=()=>{
+  result.textContent='לא הצלחנו לקרוא את הסרטון.';
+  button.disabled=false;
+ };
+ reader.readAsDataURL(file);
+}
+</script>
+</body>
+</html>
