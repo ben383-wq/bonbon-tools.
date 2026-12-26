@@ -4,30 +4,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BonBon – יוצר קובץ S9</title>
+<title>BonBon S9 Creator</title>
 <style>
 *{box-sizing:border-box}
-:root{color-scheme:light dark}
-body{
-  margin:0;padding:25px 15px;
-  background:#101827;color:white;
-  font-family:Arial,sans-serif;text-align:center
-}
-.box{
-  max-width:500px;margin:30px auto;
-  padding:25px;background:#1e293b;
-  border-radius:18px
-}
+body{margin:0;padding:25px 15px;background:#101827;color:white;font-family:Arial,sans-serif;text-align:center}
+.box{max-width:500px;margin:30px auto;padding:25px;background:#1e293b;border-radius:18px}
 h1{color:#60a5fa}
 p{color:#cbd5e1;line-height:1.6}
-input,button{
-  width:100%;padding:15px;margin-top:16px;
-  border:0;border-radius:10px;font-size:16px
-}
-button{
-  background:#2563eb;color:white;
-  font-weight:bold
-}
+input,button{width:100%;padding:15px;margin-top:16px;border:0;border-radius:10px;font-size:16px}
+button{background:#2563eb;color:white;font-weight:bold}
 button:disabled{opacity:.5}
 #status{margin-top:20px;line-height:1.7}
 progress{width:100%;height:18px;margin-top:15px}
@@ -36,8 +21,7 @@ progress{width:100%;height:18px;margin-top:15px}
 <body>
 <div class="box">
 <h1>BonBon S9</h1>
-<p>יוצר קובץ HTML עצמאי בפורמט של נגן S9</p>
-
+<p>יוצר קובץ HTML עצמאי מסרטון MP4</p>
 <input id="file" type="file" accept=".mp4,video/mp4">
 <button id="go">צור קובץ HTML</button>
 <progress id="progress" value="0" max="100" hidden></progress>
@@ -51,48 +35,37 @@ const status=document.getElementById("status");
 const progress=document.getElementById("progress");
 
 button.onclick=async()=>{
-  const file=input.files[0];
+ const file=input.files[0];
+ if(!file){status.textContent="בחר סרטון קודם";return}
+ if(!file.name.toLowerCase().endsWith(".mp4")){
+  status.textContent="יש לבחור סרטון MP4";return;
+ }
+ if(!window.showSaveFilePicker){
+  status.textContent="יש לפתוח ב-Chrome עדכני";return;
+ }
 
-  if(!file){
-    status.textContent="בחר סרטון קודם";
-    return;
-  }
+ button.disabled=true;
+ progress.hidden=false;
+ progress.value=0;
 
-  if(!file.name.toLowerCase().endsWith(".mp4")){
-    status.textContent="יש לבחור קובץ MP4";
-    return;
-  }
+ let writable=null;
+ let reader=null;
 
-  if(!("showSaveFilePicker" in window)){
-    status.textContent="יש לפתוח את האתר בדפדפן Chrome עדכני";
-    return;
-  }
+ try{
+  const title=file.name.replace(/\.mp4$/i,"")
+   .replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  button.disabled=true;
-  progress.hidden=false;
-  progress.value=0;
+  const safeName=file.name.replace(/\.mp4$/i,"")
+   .replace(/[\\/:*?"<>|]/g,"_");
 
-  let writable=null;
-  let reader=null;
+  const handle=await showSaveFilePicker({
+   suggestedName:safeName+".html",
+   types:[{description:"HTML",accept:{"text/html":[".html"]}}]
+  });
 
-  try{
-    const safeName=file.name
-      .replace(/\.mp4$/i,"")
-      .replace(/[\\/:*?"<>|]/g,"_");
+  writable=await handle.createWritable();
 
-    const handle=await window.showSaveFilePicker({
-      suggestedName:safeName+".html",
-      types:[{
-        description:"HTML video",
-        accept:{"text/html":[".html"]}
-      }]
-    });
-
-    writable=await handle.createWritable();
-
-    const title=file.name.replace(/\.mp4$/i,"");
-
-    const prefix=`<!doctype html>
+  const prefix=`<!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title}</title>
@@ -100,91 +73,68 @@ button.onclick=async()=>{
 </head><body><h1>${title}</h1>
 <video controls playsinline src="data:video/mp4;base64,`;
 
-    await writable.write(prefix);
+  await writable.write(prefix);
 
-    reader=file.stream().getReader();
+  reader=file.stream().getReader();
 
-    let carry=new Uint8Array(0);
-    let loaded=0;
-    const total=file.size;
+  let carry=new Uint8Array(0);
+  let loaded=0;
+  const total=file.size;
 
-    while(true){
-      const result=await reader.read();
-      if(result.done)break;
+  while(true){
+   const result=await reader.read();
+   if(result.done)break;
 
-      loaded+=result.value.length;
+   loaded+=result.value.length;
 
-      let data;
+   const data=new Uint8Array(carry.length+result.value.length);
+   data.set(carry);
+   data.set(result.value,carry.length);
 
-      if(carry.length){
-        data=new Uint8Array(carry.length+result.value.length);
-        data.set(carry);
-        data.set(result.value,carry.length);
-      }else{
-        data=result.value;
-      }
+   const usable=data.length-(data.length%3);
 
-      const usable=data.length-(data.length%3);
-
-      if(usable>0){
-        const step=16383;
-
-        for(let i=0;i<usable;i+=step){
-          const end=Math.min(i+step,usable);
-          const part=data.subarray(i,end);
-          let binary="";
-
-          for(let j=0;j<part.length;j++){
-            binary+=String.fromCharCode(part[j]);
-          }
-
-          await writable.write(btoa(binary));
-        }
-      }
-
-      carry=data.slice(usable);
-
-      progress.value=Math.round(loaded/total*100);
-      status.textContent=
-        "יוצר קובץ: "+progress.value+"%";
+   if(usable){
+    const step=48*1024;
+    for(let i=0;i<usable;i+=step){
+     const end=Math.min(i+step,usable);
+     const part=data.subarray(i,end);
+     let binary="";
+     for(let j=0;j<part.length;j++){
+      binary+=String.fromCharCode(part[j]);
+     }
+     await writable.write(btoa(binary));
     }
+   }
 
-    if(carry.length){
-      let binary="";
-      for(let i=0;i<carry.length;i++){
-        binary+=String.fromCharCode(carry[i]);
-      }
-      await writable.write(btoa(binary));
-    }
+   carry=data.slice(usable);
 
-    // בכוונה לא מוסיפים תגיות סגירה:
-    // הקובץ מסתיים ישירות ברצף Base64,
-    // כמו בקובץ המקורי של גיא מרוז.
-
-    await writable.close();
-    writable=null;
-
-    progress.value=100;
-    status.textContent=
-      "הקובץ נוצר ונשמר! אפשר לבדוק אותו ב-S9.";
-
-  }catch(error){
-    if(reader){
-      try{await reader.cancel()}catch(e){}
-    }
-
-    if(writable){
-      try{await writable.abort()}catch(e){}
-    }
-
-    if(error.name==="AbortError"){
-      status.textContent="השמירה בוטלה.";
-    }else{
-      status.textContent="שגיאה: "+error.message;
-    }
+   progress.value=Math.floor(loaded/total*100);
+   status.textContent="מעבד סרטון: "+progress.value+"%";
   }
 
-  button.disabled=false;
+  if(carry.length){
+   let binary="";
+   for(let i=0;i<carry.length;i++)binary+=String.fromCharCode(carry[i]);
+   await writable.write(btoa(binary));
+  }
+
+  await writable.write(`"></video>
+</body>
+</html>`);
+
+  await writable.close();
+  writable=null;
+
+  progress.value=100;
+  status.textContent="הקובץ נשמר בהצלחה!";
+
+ }catch(e){
+  if(reader)try{await reader.cancel()}catch(x){}
+  if(writable)try{await writable.abort()}catch(x){}
+  status.textContent=e.name==="AbortError"?"השמירה בוטלה":"שגיאה: "+e.message;
+ }
+
+ button.disabled=false;
 };
 </script>
 </body>
