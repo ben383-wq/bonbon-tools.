@@ -3,290 +3,135 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#101426">
-<title>BonBon — כל הכלים במקום אחד</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BonBon Simple</title>
 <style>
-:root{--bg:#101426;--panel:#191f35;--panel2:#202943;--text:#f5f6ff;--muted:#9ca8c5;--accent:#8b7cff;--accent2:#42d6bd;--border:#303954;--danger:#ff737d;--shadow:0 12px 35px #0003}
-body.light{--bg:#f3f5fb;--panel:#fff;--panel2:#edf0f9;--text:#182039;--muted:#69748e;--accent:#6655e8;--accent2:#009e87;--border:#dfe4f0;--shadow:0 12px 30px #26345b12}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;transition:.2s}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-#splash{min-height:100dvh;background:#fff2df;color:#33224b;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px}
-.splash-inner{max-width:420px}
-.logo{font-size:56px;font-weight:950;letter-spacing:-4px}
-.logo span{color:#e17b5b}
-.splash-tag{font-size:17px;color:#755d70;margin:8px 0 34px}
-.enter{background:#39264f;color:white;border:0;border-radius:16px;padding:15px 34px;font-weight:800;font-size:17px}
-.splash-mark{font-size:58px;margin-bottom:15px}
-#app{max-width:1100px;margin:auto;padding:18px 16px 55px}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
-.brand{font-size:29px;font-weight:950;letter-spacing:-1.5px}
-.brand span{color:var(--accent2)}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.iconbtn,.secondary{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;padding:10px 12px}
-.hero{background:linear-gradient(125deg,#29234e,#243d57);border-radius:24px;padding:25px;margin-bottom:22px;color:white;box-shadow:var(--shadow)}
-.hero h1{font-size:27px;margin:0 0 7px}
-.hero p{margin:0;color:#d4d9f3;line-height:1.6}
-.search{width:100%;padding:15px 17px;border-radius:15px;border:1px solid var(--border);background:var(--panel);color:var(--text);outline:none;margin:0 0 18px}
-.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 0 13px}
-.section-title h2{font-size:19px;margin:0}
-.muted{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
-.tile{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:18px;padding:17px 13px;text-align:right;min-height:125px;transition:.18s;box-shadow:var(--shadow)}
-.tile:active{transform:scale(.98)}
-.tile .emoji{font-size:27px;display:block;margin-bottom:10px}
-.tile strong{display:block;font-size:15px}
-.tile small{display:block;color:var(--muted);margin-top:5px;line-height:1.4}
-.tool-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:11px}
-.tool{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:15px;text-align:right;color:var(--text)}
-.tool strong{display:block;margin-bottom:5px}
-.tool small{color:var(--muted)}
-.tool:active{border-color:var(--accent)}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:18px;margin:14px 0}
-.back{background:none;border:0;color:var(--accent2);font-weight:800;padding:9px 0}
-h2,h3{margin-top:0}
-input[type=file]{width:100%;padding:13px;border:1px dashed var(--muted);border-radius:13px;color:var(--text);background:var(--panel2)}
-.field{width:100%;padding:12px;border:1px solid var(--border);background:var(--panel2);color:var(--text);border-radius:12px;margin:7px 0}
-.primary{border:0;background:var(--accent);color:white;border-radius:13px;padding:13px 17px;font-weight:800;margin:7px 4px 7px 0}
-.green{background:var(--accent2);color:#092b29}
-.danger{background:transparent;border:1px solid var(--danger);color:var(--danger);border-radius:10px;padding:7px 10px}
-.result{padding:12px;background:var(--panel2);border-radius:12px;margin:10px 0;overflow-wrap:anywhere}
-.progress{height:8px;background:var(--border);border-radius:10px;overflow:hidden;margin:12px 0}
-.progress div{height:100%;width:0;background:var(--accent2);transition:width .2s}
-.stat{display:inline-block;background:var(--panel2);padding:7px 10px;border-radius:9px;margin:3px;font-size:13px}
-footer{text-align:center;color:var(--muted);font-size:12px;margin-top:38px}
-.drop{border:1px dashed var(--accent);border-radius:14px;padding:14px;margin:10px 0;text-align:center;color:var(--muted)}
-.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-.row>*{flex:1}
-.history-item{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--border);padding:12px 0}
-.history-item:last-child{border:0}
-.notice{border-right:3px solid #e6a94c;padding:10px 12px;background:var(--panel2);border-radius:8px;font-size:13px;color:var(--muted);line-height:1.6}
-@media(min-width:700px){#app{padding:25px 25px 60px}.hero{padding:34px}.hero h1{font-size:34px}}
+body{
+  margin:0;padding:25px 16px;
+  background:#101827;color:white;
+  font-family:Arial,sans-serif;text-align:center
+}
+.container{
+  max-width:500px;margin:30px auto;
+  padding:25px;background:#1e293b;
+  border-radius:18px
+}
+h1{color:#60a5fa}
+p{color:#cbd5e1;line-height:1.6}
+input,button{
+  width:100%;padding:15px;margin-top:15px;
+  border:0;border-radius:10px;font-size:16px
+}
+button{
+  background:#2563eb;color:white;
+  font-weight:bold;cursor:pointer
+}
+button:disabled{opacity:.5}
+#status{margin-top:20px;white-space:pre-wrap}
 </style>
 </head>
 <body>
-<section id="splash">
- <div class="splash-inner">
-  <div class="splash-mark">🍬</div>
-  <div class="logo">Bon<span>Bon</span></div>
-  <div class="splash-tag">Make it simple.</div>
-  <p>כל הכלים שאתה צריך. במקום אחד.</p>
-  <button class="enter" onclick="enterApp()">בואו נתחיל ←</button>
- </div>
-</section>
+<div class="container">
+<h1>BonBon Simple</h1>
+<p>יוצר קובץ HTML עצמאי מסרטון MP4</p>
 
-<main id="app" class="hidden">
-<header>
- <div class="brand">Bon<span>Bon</span></div>
- <div class="actions">
-  <button class="iconbtn" onclick="toggleTheme()" title="עיצוב">◐</button>
-  <button class="iconbtn" onclick="toggleLanguage()" id="langBtn">EN</button>
-  <button class="iconbtn" onclick="showPage('favorites')">⭐</button>
-  <button class="iconbtn" onclick="showPage('history')">🕘</button>
- </div>
-</header>
+<input id="file" type="file" accept=".mp4,video/mp4">
 
-<div id="home">
- <section class="hero">
-  <h1 id="heroTitle">הופכים כל משימה לפשוטה.</h1>
-  <p id="heroText">כלים חכמים לקבצים, תמונות, סרטונים ועוד — ישירות מהמכשיר שלך.</p>
- </section>
- <input class="search" id="search" placeholder="🔎 חיפוש כלי..." oninput="renderSearch()">
- <div id="searchResults" class="hidden"></div>
- <div id="homeContent">
-  <div class="section-title"><h2>הקטגוריות שלנו</h2><span class="muted">בחר קטגוריה</span></div>
-  <div class="grid" id="categories"></div>
-  <div class="section-title"><h2>⭐ הכלים המועדפים</h2></div>
-  <div id="homeFavs" class="tool-list"></div>
- </div>
+<button id="create">צור קובץ HTML</button>
+
+<div id="status">בחר סרטון כדי להתחיל</div>
 </div>
 
-<section id="page" class="hidden"></section>
-<footer>BonBon © 2026 · עיבוד מקומי במכשיר כשאפשר · הקבצים שלך נשארים אצלך</footer>
-</main>
-
 <script>
-const $=id=>document.getElementById(id);
-let lang=localStorage.bbLang||"he";
-let currentCategory="";
-let currentTool="";
-let selectedFiles=[];
-let historyData=JSON.parse(localStorage.bbHistory||"[]");
-let favorites=JSON.parse(localStorage.bbFavs||"[]");
-let translations={
- he:{search:"חיפוש כלי...",home:"הופכים כל משימה לפשוטה.",desc:"כלים חכמים לקבצים, תמונות, סרטונים ועוד — ישירות מהמכשיר שלך.",categories:"הקטגוריות שלנו",choose:"בחר קטגוריה",fav:"הכלים המועדפים",back:"חזרה",soon:"בקרוב",run:"התחל",select:"בחר קבצים"},
- en:{search:"Search tools...",home:"Make every task simple.",desc:"Smart tools for files, images, videos and more — right on your device.",categories:"Our categories",choose:"Choose a category",fav:"Your favorites",back:"Back",soon:"Coming soon",run:"Start",select:"Choose files"}
-};
-const cats=[
- {id:"images",icon:"🖼️",he:"תמונות",en:"Images",desc:"כיווץ, המרה ועריכה"},
- {id:"video",icon:"🎬",he:"סרטונים",en:"Video",desc:"HTML, המרה וכלי וידאו"},
- {id:"pdf",icon:"📄",he:"PDF ומסמכים",en:"PDF & Documents",desc:"איחוד, פיצול והמרה"},
- {id:"zip",icon:"🗜️",he:"ZIP וקבצים",en:"ZIP & Files",desc:"אריזה וניהול קבצים"},
- {id:"audio",icon:"🎧",he:"אודיו",en:"Audio",desc:"חיתוך והמרה"},
- {id:"qr",icon:"🔳",he:"קישורים ו־QR",en:"Links & QR",desc:"כלים שימושיים"},
- {id:"text",icon:"✍️",he:"טקסט וכתיבה",en:"Text & Writing",desc:"השוואה ועיצוב טקסט"},
- {id:"utils",icon:"🧰",he:"כלי עזר",en:"Utilities",desc:"מחשבונים וכלים קטנים"}
-];
-const tools=[
- {id:"imgcompress",cat:"images",icon:"📉",he:"כיווץ תמונות",en:"Compress images",desc:"הקטנת משקל עם שליטה באיכות",active:true},
- {id:"imgconvert",cat:"images",icon:"🔄",he:"המרת תמונות ל־JPG / PNG / WEBP",en:"Image format converter",desc:"המרת תמונות לפורמט אחר",active:true},
- {id:"imgresize",cat:"images",icon:"📐",he:"שינוי גודל תמונה",en:"Resize image",desc:"שינוי רוחב וגובה",active:true},
- {id:"imgpdf",cat:"images",icon:"📑",he:"תמונות ל־PDF",en:"Images to PDF",desc:"יצירת מסמך מתמונות",active:false},
- {id:"videohtml",cat:"video",icon:"🌐",he:"סרטון לקובץ HTML יחיד",en:"Video to one HTML file",desc:"הטמעת הסרטון בתוך דף HTML",active:true},
- {id:"videocompress",cat:"video",icon:"📉",he:"כיווץ סרטונים",en:"Compress video",desc:"תלוי בתמיכת הדפדפן",active:false},
- {id:"videocut",cat:"video",icon:"✂️",he:"חיתוך סרטון",en:"Trim video",desc:"עריכת קטעים",active:false},
- {id:"videoaudio",cat:"video",icon:"🎵",he:"חילוץ אודיו מסרטון",en:"Extract audio",desc:"שמירת פס הקול",active:false},
- {id:"pdfmerge",cat:"pdf",icon:"📚",he:"איחוד קובצי PDF",en:"Merge PDFs",desc:"חיבור מסמכים",active:false},
- {id:"pdfsplit",cat:"pdf",icon:"✂️",he:"פיצול PDF",en:"Split PDF",desc:"חלוקה לעמודים",active:false},
- {id:"pdfimages",cat:"pdf",icon:"🖼️",he:"PDF לתמונות",en:"PDF to images",desc:"ייצוא עמודים כתמונות",active:false},
- {id:"zipcreate",cat:"zip",icon:"🗜️",he:"יצירת קובץ ZIP",en:"Create ZIP",desc:"אריזת מספר קבצים לקובץ אחד",active:true},
- {id:"zipextract",cat:"zip",icon:"📂",he:"פתיחת ZIP",en:"Extract ZIP",desc:"חילוץ קבצים מארכיון",active:false},
- {id:"rename",cat:"zip",icon:"🏷️",he:"שינוי שמות קבצים",en:"Batch rename",desc:"שינוי שמות לקבוצה",active:false},
- {id:"audiotrim",cat:"audio",icon:"✂️",he:"חיתוך אודיו",en:"Trim audio",desc:"עריכת קובץ שמע",active:false},
- {id:"qrgen",cat:"qr",icon:"🔳",he:"יצירת QR",en:"QR generator",desc:"יצירת קוד לסריקה",active:false},
- {id:"textcount",cat:"text",icon:"🔢",he:"ספירת מילים ותווים",en:"Word & character count",desc:"ניתוח טקסט",active:true},
- {id:"textcompare",cat:"text",icon:"⚖️",he:"השוואת טקסטים",en:"Compare texts",desc:"בדיקת הבדלים",active:true},
- {id:"textcase",cat:"text",icon:"🔠",he:"שינוי אותיות",en:"Change text case",desc:"אותיות גדולות וקטנות",active:true},
- {id:"percent",cat:"utils",icon:"％",he:"מחשבון אחוזים",en:"Percentage calculator",desc:"חישוב אחוז מתוך מספר",active:true},
- {id:"random",cat:"utils",icon:"🎲",he:"מחולל מספרים אקראיים",en:"Random number",desc:"בחירת מספר בטווח",active:true}
-];
-function t(key){return translations[lang][key]||key}
-function name(x){return x[lang]||x.he}
-function enterApp(){ $("splash").classList.add("hidden");$("app").classList.remove("hidden");localStorage.bbEntered="1";renderHome()}
-if(localStorage.bbEntered==="1")enterApp();
-function toggleTheme(){document.body.classList.toggle("light");localStorage.bbTheme=document.body.classList.contains("light")?"light":"dark"}
-if(localStorage.bbTheme==="light")document.body.classList.add("light");
-function toggleLanguage(){lang=lang==="he"?"en":"he";localStorage.bbLang=lang;document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";$("langBtn").textContent=lang==="he"?"EN":"עב";$("search").placeholder="🔎 "+t("search");$("heroTitle").textContent=t("home");$("heroText").textContent=t("desc");renderHome()}
-function renderHome(){
- $("heroTitle").textContent=t("home");$("heroText").textContent=t("desc");$("search").placeholder="🔎 "+t("search");
- $("categories").innerHTML=cats.map(c=>`<button class="tile" onclick="openCategory('${c.id}')"><span class="emoji">${c.icon}</span><strong>${name(c)}</strong><small>${c.desc}</small></button>`).join("");
- $("homeFavs").innerHTML=favorites.length?favorites.map(id=>toolCard(id)).join(""):'<div class="muted">עדיין אין מועדפים. לחצו על ⭐ ליד כלי כדי לשמור אותו.</div>';
- $("home").classList.remove("hidden");$("page").classList.add("hidden");$("searchResults").classList.add("hidden");$("homeContent").classList.remove("hidden");
-}
-function toolCard(id){
- let x=tools.find(z=>z.id===id);if(!x)return"";
- return `<button class="tool" onclick="openTool('${x.id}')"><strong>${x.icon} ${name(x)}</strong><small>${x.desc}</small></button>`;
-}
-function openCategory(id){
- currentCategory=id;let c=cats.find(x=>x.id===id);
- $("home").classList.add("hidden");$("page").classList.remove("hidden");
- $("page").innerHTML=`<button class="back" onclick="renderHome()">← ${t("back")}</button><h2>${c.icon} ${name(c)}</h2><p class="muted">${c.desc}</p><div class="tool-list">${tools.filter(x=>x.cat===id).map(x=>`<div class="tool"><div class="row"><div><strong>${x.icon} ${name(x)}</strong><small>${x.desc}</small></div><button class="iconbtn" onclick="toggleFav('${x.id}')">${favorites.includes(x.id)?"⭐":"☆"}</button></div><button class="primary" onclick="openTool('${x.id}')">${x.active?t("run"):t("soon")}</button></div>`).join("")}</div>`;
-}
-function renderSearch(){
- let q=$("search").value.trim().toLowerCase();
- if(!q){$("searchResults").classList.add("hidden");$("homeContent").classList.remove("hidden");return}
- $("homeContent").classList.add("hidden");$("searchResults").classList.remove("hidden");
- let found=tools.filter(x=>(x.he+" "+x.en+" "+x.desc).toLowerCase().includes(q));
- $("searchResults").innerHTML=`<div class="section-title"><h2>תוצאות חיפוש</h2></div><div class="tool-list">${found.length?found.map(x=>`<div class="tool"><strong>${x.icon} ${name(x)}</strong><small>${x.desc}</small><button class="primary" onclick="openTool('${x.id}')">${x.active?t("run"):t("soon")}</button></div>`).join(""):"לא נמצאו כלים מתאימים."}</div>`;
-}
-function toggleFav(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.bbFavs=JSON.stringify(favorites);if(currentCategory)openCategory(currentCategory);else renderHome()}
-function showPage(which){
- $("home").classList.add("hidden");$("page").classList.remove("hidden");
- if(which==="favorites")$("page").innerHTML=`<button class="back" onclick="renderHome()">← ${t("back")}</button><h2>⭐ מועדפים</h2><div class="tool-list">${favorites.map(id=>`<div class="tool"><strong>${name(tools.find(x=>x.id===id)||{})}</strong><button class="danger" onclick="toggleFav('${id}')">הסר מהמועדפים</button><button class="primary" onclick="openTool('${id}')">פתח</button></div>`).join("")||"אין עדיין מועדפים."}</div>`;
- if(which==="history")renderHistory();
-}
-function saveHistory(title,detail){
- historyData.unshift({id:Date.now()+Math.random(),title,detail,date:new Date().toLocaleString()});
- historyData=historyData.slice(0,60);localStorage.bbHistory=JSON.stringify(historyData);
-}
-function renderHistory(){
- $("page").innerHTML=`<button class="back" onclick="renderHome()">← ${t("back")}</button><h2>🕘 היסטוריית פעולות</h2><div class="panel">${historyData.map(h=>`<div class="history-item"><div><strong>${escapeHTML(h.title)}</strong><div class="muted">${escapeHTML(h.detail)} · ${h.date}</div></div><button class="danger" onclick="deleteHistory('${h.id}')">מחק</button></div>`).join("")||"אין עדיין פעולות בהיסטוריה."}<button class="secondary" onclick="clearHistory()">נקה את כל ההיסטוריה</button></div>`;
-}
-function deleteHistory(id){historyData=historyData.filter(x=>String(x.id)!==String(id));localStorage.bbHistory=JSON.stringify(historyData);renderHistory()}
-function clearHistory(){if(confirm("למחוק את כל ההיסטוריה?")){historyData=[];localStorage.bbHistory="[]";renderHistory()}}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function openTool(id){
- currentTool=id;let x=tools.find(z=>z.id===id);
- $("home").classList.add("hidden");$("page").classList.remove("hidden");
- if(!x.active){$("page").innerHTML=`<button class="back" onclick="openCategory('${x.cat}')">← ${t("back")}</button><div class="panel"><h2>${x.icon} ${name(x)}</h2><p>${t("soon")}</p><p class="muted">הכלי עדיין בפיתוח. הוא יופעל רק לאחר השלמת הבדיקות הנדרשות.</p></div>`;return}
- let content="";
- if(["imgcompress","imgconvert","imgresize"].includes(id))content=imageTool(id);
- else if(id==="videohtml")content=videoTool();
- else if(id==="zipcreate")content=zipTool();
- else if(id==="textcount")content=`<textarea id="textInput" class="field" rows="7" placeholder="הדבק כאן טקסט..."></textarea><button class="primary" onclick="countText()">חשב</button><div id="output"></div>`;
- else if(id==="textcompare")content=`<textarea id="textA" class="field" rows="5" placeholder="טקסט ראשון"></textarea><textarea id="textB" class="field" rows="5" placeholder="טקסט שני"></textarea><button class="primary" onclick="compareText()">השווה</button><div id="output"></div>`;
- else if(id==="textcase")content=`<textarea id="textInput" class="field" rows="6" placeholder="הטקסט שלך"></textarea><div class="row"><button class="primary" onclick="changeCase('upper')">UPPERCASE</button><button class="primary" onclick="changeCase('lower')">lowercase</button></div><div id="output"></div>`;
- else if(id==="percent")content=`<label>כמה אחוזים?</label><input id="percentValue" type="number" class="field" placeholder="למשל 15"><label>מתוך איזה מספר?</label><input id="percentBase" type="number" class="field" placeholder="למשל 200"><button class="primary" onclick="calcPercent()">חשב</button><div id="output"></div>`;
- else if(id==="random")content=`<div class="row"><input id="randMin" type="number" class="field" value="1"><input id="randMax" type="number" class="field" value="100"></div><button class="primary" onclick="randomNumber()">הגרל מספר</button><div id="output"></div>`;
- $("page").innerHTML=`<button class="back" onclick="openCategory('${x.cat}')">← ${t("back")}</button><div class="panel"><h2>${x.icon} ${name(x)}</h2><p class="muted">${x.desc}</p>${content}</div>`;
-}
-function imageTool(id){
- let extra=id==="imgcompress"?`<label>איכות תמונה: <b id="qualityLabel">82%</b></label><input id="quality" class="field" type="range" min="35" max="95" value="82" oninput="$('qualityLabel').textContent=this.value+'%'"><p class="muted">המערכת תנסה לשמור על איכות גבוהה ולהקטין את המשקל. יעד משוער: סביב 400KB, בהתאם לתמונה.</p>`:id==="imgresize"?`<div class="row"><input id="imgW" type="number" class="field" placeholder="רוחב בפיקסלים"><input id="imgH" type="number" class="field" placeholder="גובה בפיקסלים"></div>`:`<select id="imgFormat" class="field"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WEBP</option></select>`;
- return `<input id="files" type="file" accept="image/*" multiple><div class="drop">אפשר לבחור כמה תמונות יחד</div>${extra}<button class="primary" onclick="processImages('${id}')">עבד תמונות</button><div id="progress" class="progress"><div></div></div><div id="output"></div>`;
-}
-async function processImages(id){
- let files=[...$("files").files];if(!files.length)return alert("בחר תמונות קודם");
- let out=$("output");out.innerHTML="";let q=Number($("quality")?.value||82)/100;
- for(let file of files){
-  try{
-   let bitmap=await createImageBitmap(file);let canvas=document.createElement("canvas");
-   let w=bitmap.width,h=bitmap.height;
-   if(id==="imgresize"){w=Number($("imgW").value)||w;h=Number($("imgH").value)||h}
-   let scale=Math.min(1,5000/Math.max(w,h));w=Math.round(w*scale);h=Math.round(h*scale);
-   canvas.width=w;canvas.height=h;canvas.getContext("2d").drawImage(bitmap,0,0,w,h);bitmap.close();
-   let type=id==="imgconvert"?$("imgFormat").value:"image/jpeg";
-   let blob=await new Promise(resolve=>canvas.toBlob(resolve,type,q));
-   if(!blob)throw Error("לא ניתן ליצור קובץ");
-   let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=file.name.replace(/\.[^.]+$/,"")+(type==="image/png"?".png":type==="image/webp"?".webp":".jpg");a.textContent="הורד "+a.download;a.className="primary";a.style.display="inline-block";a.style.textDecoration="none";
-   let saved=Math.max(0,100-(blob.size/file.size*100));
-   out.append(a);out.insertAdjacentHTML("beforeend",`<div class="result"><b>${escapeHTML(file.name)}</b><br><span class="stat">מקורי: ${formatSize(file.size)}</span><span class="stat">חדש: ${formatSize(blob.size)}</span><span class="stat">חיסכון: ${saved.toFixed(1)}%</span></div>`);
-   saveHistory("עיבוד תמונה",file.name+" · "+formatSize(file.size)+" → "+formatSize(blob.size));
-  }catch(e){out.insertAdjacentHTML("beforeend",`<p class="muted">שגיאה בקובץ ${escapeHTML(file.name)}: ${escapeHTML(e.message)}</p>`)}
- }
-}
-function videoTool(){return `<div class="notice">הסרטון מוטמע בתוך קובץ HTML אחד. הקובץ שייווצר יהיה גדול בכ־33% מגודל הסרטון. יעד התכנון הוא עד 5GB, אך קבצים בגודל כזה אינם מובטחים בכל טלפון או קורא HTML. יש לבדוק תאימות לפני שימוש בקובץ גדול.</div><input id="videoFile" type="file" accept="video/*" class="field"><button class="primary" onclick="makeVideoHTML()">צור קובץ HTML יחיד</button><div class="progress"><div id="videoProgress"></div></div><div id="videoStatus" class="result">בחר סרטון כדי להתחיל.</div>`}
-async function makeVideoHTML(){
- const f=$("videoFile").files[0];if(!f)return alert("בחר סרטון");
- if(f.size>5*1024**3)return alert("הקובץ גדול מיעד 5GB.");
- if(!f.type.startsWith("video/"))return alert("בחר קובץ וידאו");
- let status=$("videoStatus"),bar=$("videoProgress");status.textContent="מתחיל לקרוא את הסרטון...";
- try{
-  const reader=f.stream().getReader();let chunks=[],carry=new Uint8Array(0),done=0;
-  const b64=bytes=>{let s="";for(let i=0;i<bytes.length;i+=0x8000)s+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));return btoa(s)};
-  while(true){
-   const r=await reader.read();if(r.done)break;
-   let data=new Uint8Array(carry.length+r.value.length);data.set(carry);data.set(r.value,carry.length);
-   let usable=data.length-(data.length%3);
-   if(usable)chunks.push(b64(data.subarray(0,usable)));
-   carry=data.slice(usable);done+=r.value.length;
-   let pct=done/f.size*100;bar.style.width=pct+"%";status.textContent="מעבד: "+pct.toFixed(1)+"% · "+formatSize(done)+" מתוך "+formatSize(f.size);
+const fileInput=document.getElementById("file");
+const button=document.getElementById("create");
+const status=document.getElementById("status");
+
+button.onclick=()=>{
+  const file=fileInput.files[0];
+
+  if(!file){
+    status.textContent="צריך לבחור סרטון קודם";
+    return;
   }
-  if(carry.length)chunks.push(b64(carry));
-  const mime=f.type||"video/mp4";
-  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(f.name)+'</title><style>body{margin:0;background:#111;color:white;font-family:Arial;text-align:center;padding:20px}video{width:100%;max-height:85vh}</style></head><body><h3>'+escapeHTML(f.name)+'</h3><video controls playsinline preload="metadata" src="data:'+mime+';base64,'+chunks.join("")+'"></video></body></html>';
-  const blob=new Blob([html],{type:"text/html"});let url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=f.name.replace(/\.[^.]+$/,"")+".html";a.textContent="⬇ הורד קובץ HTML יחיד ("+formatSize(blob.size)+")";a.className="primary";a.style.display="inline-block";a.style.textDecoration="none";status.innerHTML="הקובץ מוכן: ";status.append(a);saveHistory("יצירת HTML מסרטון",f.name+" · "+formatSize(blob.size));
- }catch(e){status.textContent="העיבוד נכשל: "+e.message+". ייתכן שהמכשיר או הדפדפן אינם יכולים להקצות מספיק זיכרון לקובץ הזה."}
+
+  if(!file.name.toLowerCase().endsWith(".mp4")){
+    status.textContent="בגרסה הזאת יש לבחור קובץ MP4";
+    return;
+  }
+
+  button.disabled=true;
+  status.textContent="קורא את הסרטון...";
+
+  const reader=new FileReader();
+
+  reader.onprogress=e=>{
+    if(e.lengthComputable){
+      const percent=Math.round(e.loaded/e.total*100);
+      status.textContent="קורא סרטון: "+percent+"%";
+    }
+  };
+
+  reader.onerror=()=>{
+    status.textContent="שגיאה בקריאת הסרטון";
+    button.disabled=false;
+  };
+
+  reader.onload=()=>{
+    try{
+      status.textContent="בונה קובץ HTML...";
+
+      const videoData=reader.result;
+
+      const html=`<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${file.name.replace(/[<>&"]/g,"")}</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;background:#000;color:white;
+font-family:Arial,sans-serif;
+display:flex;flex-direction:column;
+justify-content:center;min-height:100vh;
 }
-function zipTool(){return `<div class="notice">יצירת ZIP מקומית במכשיר. בשלב זה האריזה ללא דחיסה נוספת, כדי לשמור על תאימות ומהירות.</div><input id="zipFiles" type="file" multiple class="field"><button class="primary" onclick="createZip()">צור ZIP והורד</button><div id="output"></div>`}
-function crc32(data){let c=~0;for(let b of data){c^=b;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0)}return (~c)>>>0}
-function u16(n){return [n&255,(n>>>8)&255]}
-function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
-async function createZip(){
- let files=[...$("zipFiles").files];if(!files.length)return alert("בחר קבצים");
- let local=[],central=[],offset=0;
- try{
- for(let f of files){
-  let data=new Uint8Array(await f.arrayBuffer()),nameBytes=new TextEncoder().encode(f.name),crc=crc32(data);
-  let lh=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nameBytes.length),...u16(0),...nameBytes]);
-  local.push(lh,data);
-  let ch=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nameBytes.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nameBytes]);
-  central.push(ch);offset+=lh.length+data.length;
- }
- let centralSize=central.reduce((s,x)=>s+x.length,0);
- let end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
- let blob=new Blob([...local,...central,end],{type:"application/zip"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="BonBon-files.zip";a.textContent="⬇ הורד ZIP ("+formatSize(blob.size)+")";a.className="primary";a.style.display="inline-block";$("output").replaceChildren(a);saveHistory("יצירת ZIP",files.length+" קבצים · "+formatSize(blob.size));
- }catch(e){$("output").textContent="לא ניתן ליצור ZIP: "+e.message}
+h3{text-align:center;padding:12px}
+video{
+width:100%;height:auto;max-height:85vh;
+background:#000;
 }
-function countText(){let s=$("textInput").value;let words=s.trim()?s.trim().split(/\s+/).length:0;$("output").innerHTML=`<div class="result"><span class="stat">מילים: ${words}</span><span class="stat">תווים: ${s.length}</span><span class="stat">ללא רווחים: ${s.replace(/\s/g,"").length}</span></div>`;saveHistory("ספירת טקסט",words+" מילים")}
-function compareText(){let a=$("textA").value,b=$("textB").value;let same=a===b;$("output").innerHTML=`<div class="result">${same?"הטקסטים זהים לחלוטין.":"הטקסטים שונים."}<br>טקסט ראשון: ${a.length} תווים<br>טקסט שני: ${b.length} תווים</div>`;saveHistory("השוואת טקסטים",same?"זהים":"שונים")}
-function changeCase(type){let s=$("textInput").value;$("output").innerHTML=`<textarea class="field" rows="6" readonly>${escapeHTML(type==="upper"?s.toUpperCase():s.toLowerCase())}</textarea><button class="secondary" onclick="copyOutput()">העתק תוצאה</button>`;saveHistory("שינוי אותיות","המרת טקסט")}
-function copyOutput(){let x=$("output").querySelector("textarea");if(x){x.select();document.execCommand("copy")}}
-function calcPercent(){let p=Number($("percentValue").value),n=Number($("percentBase").value);$("output").textContent=Number.isFinite(p*n)?`${p}% מתוך ${n} = ${(p*n/100).toLocaleString()}`:"הזן מספרים תקינים"}
-function randomNumber(){let a=Number($("randMin").value),b=Number($("randMax").value);if(!Number.isInteger(a)||!Number.isInteger(b)||b<a)return alert("בדוק את הטווח");let n=Math.floor(Math.random()*(b-a+1))+a;$("output").innerHTML=`<div class="result"><h2>${n}</h2></div>`}
-function formatSize(n){if(n<1024)return n+" B";if(n<1024**2)return(n/1024).toFixed(1)+" KB";if(n<1024**3)return(n/1024**2).toFixed(2)+" MB";return(n/1024**3).toFixed(2)+" GB"}
+</style>
+</head>
+<body>
+<h3>BonBon Video</h3>
+<video controls playsinline preload="metadata"
+src="${videoData}"></video>
+</body>
+</html>`;
+
+      const blob=new Blob([html],{type:"text/html;charset=utf-8"});
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");
+      a.href=url;
+      a.download="BonBon-Video.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+      status.textContent="הקובץ נוצר! בדוק אותו ב-S9.";
+    }catch(error){
+      status.textContent="שגיאה: "+error.message;
+    }
+    button.disabled=false;
+  };
+
+  reader.readAsDataURL(file);
+};
 </script>
 </body>
 </html>
