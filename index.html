@@ -1,12 +1,13 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BonBon Stream</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BonBon – יוצר קובץ S9</title>
 <style>
 *{box-sizing:border-box}
+:root{color-scheme:light dark}
 body{
   margin:0;padding:25px 15px;
   background:#101827;color:white;
@@ -34,8 +35,8 @@ progress{width:100%;height:18px;margin-top:15px}
 </head>
 <body>
 <div class="box">
-<h1>BonBon Stream</h1>
-<p>יוצר קובץ HTML עצמאי גם מסרטונים גדולים</p>
+<h1>BonBon S9</h1>
+<p>יוצר קובץ HTML עצמאי בפורמט של נגן S9</p>
 
 <input id="file" type="file" accept=".mp4,video/mp4">
 <button id="go">צור קובץ HTML</button>
@@ -58,14 +59,12 @@ button.onclick=async()=>{
   }
 
   if(!file.name.toLowerCase().endsWith(".mp4")){
-    status.textContent="בגרסה הזאת יש לבחור MP4";
+    status.textContent="יש לבחור קובץ MP4";
     return;
   }
 
   if(!("showSaveFilePicker" in window)){
-    status.textContent=
-      "הדפדפן אינו תומך בשמירה הדרגתית לקובץ. "+
-      "צריך לפתוח את הכלי בדפדפן Chrome עדכני.";
+    status.textContent="יש לפתוח את האתר בדפדפן Chrome עדכני";
     return;
   }
 
@@ -74,6 +73,7 @@ button.onclick=async()=>{
   progress.value=0;
 
   let writable=null;
+  let reader=null;
 
   try{
     const safeName=file.name
@@ -90,30 +90,20 @@ button.onclick=async()=>{
 
     writable=await handle.createWritable();
 
-    const prefix=`<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BonBon Video</title>
-<style>
-body{margin:0;background:#000;color:white;font-family:Arial}
-h3{text-align:center;padding:12px}
-video{width:100%;height:auto;max-height:85vh;background:#000}
-</style>
-</head>
-<body>
-<h3>BonBon Video</h3>
-<video controls playsinline preload="metadata"
-src="data:video/mp4;base64,`;
+    const title=file.name.replace(/\.mp4$/i,"");
 
-    const suffix=`"></video>
-</body>
-</html>`;
+    const prefix=`<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>:root{color-scheme:light dark}body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px}h1{font-size:1.3rem}video{width:100%;background:#000}</style>
+</head><body><h1>${title}</h1>
+<video controls playsinline src="data:video/mp4;base64,`;
 
     await writable.write(prefix);
 
-    const reader=file.stream().getReader();
+    reader=file.stream().getReader();
+
     let carry=new Uint8Array(0);
     let loaded=0;
     const total=file.size;
@@ -125,6 +115,7 @@ src="data:video/mp4;base64,`;
       loaded+=result.value.length;
 
       let data;
+
       if(carry.length){
         data=new Uint8Array(carry.length+result.value.length);
         data.set(carry);
@@ -136,21 +127,26 @@ src="data:video/mp4;base64,`;
       const usable=data.length-(data.length%3);
 
       if(usable>0){
-        let binary="";
         const step=16383;
+
         for(let i=0;i<usable;i+=step){
           const end=Math.min(i+step,usable);
-          binary+=String.fromCharCode(...data.subarray(i,end));
-        }
+          const part=data.subarray(i,end);
+          let binary="";
 
-        await writable.write(btoa(binary));
+          for(let j=0;j<part.length;j++){
+            binary+=String.fromCharCode(part[j]);
+          }
+
+          await writable.write(btoa(binary));
+        }
       }
 
       carry=data.slice(usable);
 
       progress.value=Math.round(loaded/total*100);
       status.textContent=
-        "מעבד את הסרטון: "+progress.value+"%";
+        "יוצר קובץ: "+progress.value+"%";
     }
 
     if(carry.length){
@@ -161,15 +157,22 @@ src="data:video/mp4;base64,`;
       await writable.write(btoa(binary));
     }
 
-    await writable.write(suffix);
+    // בכוונה לא מוסיפים תגיות סגירה:
+    // הקובץ מסתיים ישירות ברצף Base64,
+    // כמו בקובץ המקורי של גיא מרוז.
+
     await writable.close();
     writable=null;
 
-    status.textContent=
-      "הקובץ נשמר בהצלחה! עכשיו אפשר לבדוק אותו ב-S9.";
     progress.value=100;
+    status.textContent=
+      "הקובץ נוצר ונשמר! אפשר לבדוק אותו ב-S9.";
 
   }catch(error){
+    if(reader){
+      try{await reader.cancel()}catch(e){}
+    }
+
     if(writable){
       try{await writable.abort()}catch(e){}
     }
