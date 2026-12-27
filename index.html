@@ -3,139 +3,306 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BonBon S9 Creator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BonBon Split</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:25px 15px;background:#101827;color:white;font-family:Arial,sans-serif;text-align:center}
-.box{max-width:500px;margin:30px auto;padding:25px;background:#1e293b;border-radius:18px}
+body{margin:0;padding:20px 14px;background:#101827;color:white;font-family:Arial,sans-serif;text-align:center}
+.box{max-width:520px;margin:25px auto;padding:24px;background:#1e293b;border-radius:18px}
 h1{color:#60a5fa}
-p{color:#cbd5e1;line-height:1.6}
-input,button{width:100%;padding:15px;margin-top:16px;border:0;border-radius:10px;font-size:16px}
+p{color:#cbd5e1;line-height:1.7}
+input,button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:10px;font-size:16px}
 button{background:#2563eb;color:white;font-weight:bold}
-button:disabled{opacity:.5}
-#status{margin-top:20px;line-height:1.7}
-progress{width:100%;height:18px;margin-top:15px}
+button:disabled{opacity:.45}
+progress{width:100%;height:18px;margin-top:18px}
+#status{margin-top:18px;line-height:1.8;overflow-wrap:anywhere}
+.download{display:block;margin-top:16px;padding:15px;background:#15803d;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
+.note{font-size:13px;color:#94a3b8}
 </style>
 </head>
 <body>
 <div class="box">
-<h1>BonBon S9</h1>
-<p>יוצר קובץ HTML עצמאי מסרטון MP4</p>
-<input id="file" type="file" accept=".mp4,video/mp4">
-<button id="go">צור קובץ HTML</button>
+<h1>BonBon Split</h1>
+<p>חלוקת סרטונים לחלקים של עד 50MB</p>
+
+<input id="file" type="file" accept="video/mp4,.mp4">
+<button id="start">בחר סרטון והתחל</button>
+
 <progress id="progress" value="0" max="100" hidden></progress>
 <div id="status">בחר סרטון MP4 כדי להתחיל</div>
+
+<a id="download" class="download" hidden>הורד את החלק</a>
+<button id="next" hidden>המשך לחלק הבא</button>
+
+<p class="note">
+העיבוד מתבצע בטלפון. מומלץ להשאיר את הדפדפן פתוח ולחבר את המכשיר לחשמל.
+</p>
 </div>
 
-<script>
+<script type="module">
+import { FFmpeg } from
+"https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
+import { toBlobURL } from
+"https://unpkg.com/@ffmpeg/util@0.12.2/dist/esm/index.js";
+
 const input=document.getElementById("file");
-const button=document.getElementById("go");
+const startButton=document.getElementById("start");
+const nextButton=document.getElementById("next");
 const status=document.getElementById("status");
 const progress=document.getElementById("progress");
+const download=document.getElementById("download");
 
-button.onclick=async()=>{
+const MAX_SIZE=50*1024*1024;
+const TARGET_SIZE=38*1024*1024;
+
+let ffmpeg;
+let loaded=false;
+let currentFile;
+let duration=0;
+let position=0;
+let segmentSeconds=0;
+let partNumber=0;
+let downloadURL=null;
+let busy=false;
+
+function say(message){
+ status.textContent=message;
+}
+
+function getDuration(file){
+ return new Promise((resolve,reject)=>{
+  const video=document.createElement("video");
+  const url=URL.createObjectURL(file);
+  video.preload="metadata";
+  video.onloadedmetadata=()=>{
+   const d=video.duration;
+   URL.revokeObjectURL(url);
+   resolve(d);
+  };
+  video.onerror=()=>{
+   URL.revokeObjectURL(url);
+   reject(new Error("לא ניתן לקרוא את משך הסרטון"));
+  };
+  video.src=url;
+ });
+}
+
+async function loadEngine(){
+ if(loaded)return;
+
+ say("טוען מנוע עיבוד וידאו...");
+ const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+ ffmpeg=new FFmpeg();
+
+ ffmpeg.on("log",({message})=>{
+  if(message.includes("Error")){
+   console.log(message);
+  }
+ });
+
+ await ffmpeg.load({
+  coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),
+  wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")
+ });
+
+ loaded=true;
+}
+
+async function start(){
+ if(busy)return;
+
  const file=input.files[0];
- if(!file){status.textContent="בחר סרטון קודם";return}
- if(!file.name.toLowerCase().endsWith(".mp4")){
-  status.textContent="יש לבחור סרטון MP4";return;
- }
- if(!window.showSaveFilePicker){
-  status.textContent="יש לפתוח ב-Chrome עדכני";return;
+ if(!file){
+  say("קודם בחר סרטון");
+  return;
  }
 
- button.disabled=true;
+ if(!file.name.toLowerCase().endsWith(".mp4")){
+  say("בגרסה הזאת יש לבחור MP4");
+  return;
+ }
+
+ if(file.size<1){
+  say("הקובץ ריק");
+  return;
+ }
+
+ busy=true;
+ startButton.disabled=true;
+ download.hidden=true;
+ nextButton.hidden=true;
  progress.hidden=false;
  progress.value=0;
 
- let writable=null;
- let reader=null;
+ currentFile=file;
+ position=0;
+ partNumber=0;
 
  try{
-  const title=file.name.replace(/\.mp4$/i,"")
-   .replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  duration=await getDuration(file);
 
-  const safeName=file.name.replace(/\.mp4$/i,"")
-   .replace(/[\\/:*?"<>|]/g,"_");
-
-  const handle=await showSaveFilePicker({
-   suggestedName:safeName+".html",
-   types:[{description:"HTML",accept:{"text/html":[".html"]}}]
-  });
-
-  writable=await handle.createWritable();
-
-  const prefix=`<!doctype html>
-<html lang="he" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${title}</title>
-<style>:root{color-scheme:light dark}body{font-family:Arial,sans-serif;max-width:900px;margin:auto;padding:16px}h1{font-size:1.3rem}video{width:100%;background:#000}</style>
-</head><body><h1>${title}</h1>
-<video controls playsinline src="data:video/mp4;base64,`;
-
-  await writable.write(prefix);
-
-  reader=file.stream().getReader();
-
-  let carry=new Uint8Array(0);
-  let loaded=0;
-  const total=file.size;
-
-  while(true){
-   const result=await reader.read();
-   if(result.done)break;
-
-   loaded+=result.value.length;
-
-   const data=new Uint8Array(carry.length+result.value.length);
-   data.set(carry);
-   data.set(result.value,carry.length);
-
-   const usable=data.length-(data.length%3);
-
-   if(usable){
-    const step=48*1024;
-    for(let i=0;i<usable;i+=step){
-     const end=Math.min(i+step,usable);
-     const part=data.subarray(i,end);
-     let binary="";
-     for(let j=0;j<part.length;j++){
-      binary+=String.fromCharCode(part[j]);
-     }
-     await writable.write(btoa(binary));
-    }
-   }
-
-   carry=data.slice(usable);
-
-   progress.value=Math.floor(loaded/total*100);
-   status.textContent="מעבד סרטון: "+progress.value+"%";
+  if(!Number.isFinite(duration)||duration<=0){
+   throw new Error("משך הסרטון לא תקין");
   }
 
-  if(carry.length){
-   let binary="";
-   for(let i=0;i<carry.length;i++)binary+=String.fromCharCode(carry[i]);
-   await writable.write(btoa(binary));
-  }
+  await loadEngine();
 
-  await writable.write(`"></video>
-</body>
-</html>`);
+  say("מכין את הסרטון לעיבוד...");
 
-  await writable.close();
-  writable=null;
+  const data=new Uint8Array(await file.arrayBuffer());
+  await ffmpeg.writeFile("input.mp4",data);
 
+  // חישוב גודל מקטע משוער לפי קצב הנתונים המקורי
+  const sourceBitrate=(file.size*8)/duration;
+  const videoBitrate=Math.max(
+   250000,
+   Math.min(2500000,sourceBitrate*0.85)
+  );
+
+  segmentSeconds=Math.max(
+   10,
+   Math.min(
+    600,
+    TARGET_SIZE*8/(videoBitrate+128000)*0.85
+   )
+  );
+
+  say("הסרטון מוכן. מתחיל לחלק...");
+  await makePart();
+
+ }catch(error){
+  say("העיבוד נכשל: "+error.message+
+      " — ייתכן שמדובר במגבלת זיכרון בטלפון.");
+  startButton.disabled=false;
+  busy=false;
+ }
+}
+
+async function makePart(){
+ if(position>=duration){
+  say("הסתיימה החלוקה! כל החלקים מוכנים להורדה.");
   progress.value=100;
-  status.textContent="הקובץ נשמר בהצלחה!";
-
- }catch(e){
-  if(reader)try{await reader.cancel()}catch(x){}
-  if(writable)try{await writable.abort()}catch(x){}
-  status.textContent=e.name==="AbortError"?"השמירה בוטלה":"שגיאה: "+e.message;
+  nextButton.hidden=true;
+  busy=false;
+  startButton.disabled=false;
+  return;
  }
 
- button.disabled=false;
+ if(downloadURL){
+  URL.revokeObjectURL(downloadURL);
+  downloadURL=null;
+ }
+
+ download.hidden=true;
+ nextButton.hidden=true;
+
+ partNumber++;
+
+ const startAt=position;
+ let partDuration=Math.min(segmentSeconds,duration-position);
+ let success=false;
+ let outputData=null;
+ let outputName="";
+
+ try{
+  for(let attempt=0;attempt<5;attempt++){
+   try{
+    await ffmpeg.deleteFile("part.mp4");
+   }catch(e){}
+
+   const bitrate=Math.floor(
+    Math.max(200000,Math.min(2500000,
+     (currentFile.size*8/duration)*0.85
+    )*Math.pow(0.78,attempt))
+   );
+
+   say("יוצר חלק "+partNumber+
+       " מתוך הסרטון... ניסיון "+(attempt+1));
+
+   const result=await ffmpeg.exec([
+    "-ss",String(startAt),
+    "-i","input.mp4",
+    "-t",String(partDuration),
+    "-map","0:v:0",
+    "-map","0:a?",
+    "-c:v","libx264",
+    "-preset","ultrafast",
+    "-b:v",String(bitrate),
+    "-maxrate",String(bitrate),
+    "-bufsize",String(bitrate*2),
+    "-pix_fmt","yuv420p",
+    "-c:a","aac",
+    "-b:a","96k",
+    "-movflags","+faststart",
+    "-avoid_negative_ts","make_zero",
+    "part.mp4"
+   ]);
+
+   if(result!==0){
+    throw new Error("מנוע הווידאו לא הצליח ליצור חלק");
+   }
+
+   const output=await ffmpeg.readFile("part.mp4");
+
+   if(output.length<=MAX_SIZE){
+    outputData=output;
+    success=true;
+    break;
+   }
+
+   partDuration*=0.75;
+   if(partDuration<3){
+    throw new Error("לא ניתן להגיע לגודל המבוקש");
+   }
+  }
+
+  if(!success){
+   throw new Error("החלק עדיין גדול מ־50MB");
+  }
+
+  outputName="BonBon_Part_"+String(partNumber).padStart(3,"0")+".mp4";
+
+  const blob=new Blob([outputData],{type:"video/mp4"});
+  downloadURL=URL.createObjectURL(blob);
+
+  download.href=downloadURL;
+  download.download=outputName;
+  download.textContent="הורד חלק "+partNumber+
+   " ("+(outputData.length/1024/1024).toFixed(1)+"MB)";
+  download.hidden=false;
+
+  position=startAt+partDuration;
+
+  progress.value=Math.min(100,position/duration*100);
+
+  say("חלק "+partNumber+" מוכן! גודל: "+
+   (outputData.length/1024/1024).toFixed(1)+
+   "MB. הורד אותו ואז לחץ להמשך.");
+
+  nextButton.textContent=position>=duration?
+   "סיים":"המשך לחלק הבא";
+  nextButton.hidden=false;
+
+ }catch(error){
+  say("שגיאה בחלק "+partNumber+": "+error.message);
+  nextButton.hidden=true;
+  startButton.disabled=false;
+  busy=false;
+ }
+}
+
+nextButton.onclick=async()=>{
+ if(!busy)return;
+ nextButton.disabled=true;
+ try{
+  await makePart();
+ }finally{
+  nextButton.disabled=false;
+ }
 };
+
+startButton.onclick=start;
 </script>
 </body>
 </html>
