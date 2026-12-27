@@ -1,267 +1,900 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BonBon Split</title>
+<meta name="theme-color" content="#f5f2ec">
+<meta name="description" content="BonBon – כלי עבודה חכמים לקבצים, תמונות, סרטונים ומסמכים.">
+<title>BonBon – כלים דיגיטליים</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f5f2ec'/%3E%3Cpath d='M14 36 Q12 17 32 12 Q52 17 50 36 Q48 53 32 54 Q16 53 14 36Z' fill='%23533120'/%3E%3Cpath d='M19 27 Q32 18 45 27 M18 35 Q32 26 46 35' fill='none' stroke='%23c18b57' stroke-width='3'/%3E%3C/svg%3E">
+
 <style>
+:root{
+ --bg:#f5f2ec;
+ --panel:#fff;
+ --panel2:#eee9df;
+ --text:#29231f;
+ --muted:#776e65;
+ --accent:#89502f;
+ --accent2:#bd895d;
+ --border:#d9d0c4;
+ --danger:#a83b35;
+ --shadow:0 3px 12px rgba(45,32,22,.06);
+ --font-scale:1;
+}
+body.dark{
+ --bg:#211c18;
+ --panel:#2d2620;
+ --panel2:#393027;
+ --text:#f4eee6;
+ --muted:#c0b3a5;
+ --accent:#d09a6c;
+ --accent2:#bd895d;
+ --border:#514438;
+ --danger:#ff8580;
+ --shadow:none;
+}
 *{box-sizing:border-box}
-body{margin:0;padding:20px 14px;background:#101827;color:white;font-family:Arial,sans-serif;text-align:center}
-.box{max-width:520px;margin:25px auto;padding:24px;background:#1e293b;border-radius:18px}
-h1{color:#60a5fa}
-p{color:#cbd5e1;line-height:1.7}
-input,button{width:100%;padding:15px;margin-top:15px;border:0;border-radius:10px;font-size:16px}
-button{background:#2563eb;color:white;font-weight:bold}
-button:disabled{opacity:.45}
-progress{width:100%;height:18px;margin-top:18px}
-#status{margin-top:18px;line-height:1.8;overflow-wrap:anywhere}
-.download{display:block;margin-top:16px;padding:15px;background:#15803d;color:white;text-decoration:none;border-radius:10px;font-weight:bold}
-.note{font-size:13px;color:#94a3b8}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,"Segoe UI",sans-serif;
+ font-size:calc(16px * var(--font-scale));
+ line-height:1.55;
+ transition:background .15s,color .15s;
+}
+body.reduce-motion *,body.reduce-motion *::before,
+body.reduce-motion *::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,
+input:focus-visible,select:focus-visible,
+textarea:focus-visible{
+ outline:3px solid var(--accent);
+ outline-offset:3px;
+}
+a{color:var(--accent)}
+.hidden{display:none!important}
+button:disabled{opacity:.5;cursor:not-allowed}
+
+/* Logo */
+.brand-logo{display:flex;align-items:center;gap:10px}
+.brand-symbol{width:43px;height:43px;flex-shrink:0}
+.brand-name{font-size:29px;font-weight:900;letter-spacing:-1.5px}
+.brand-name span{color:var(--accent)}
+#splash{
+ min-height:100vh;min-height:100dvh;
+ display:flex;align-items:center;justify-content:center;
+ background:#f5f2ec;color:#30241d;text-align:center;padding:25px
+}
+.splash-inner{max-width:420px;width:100%}
+.splash-logo{width:100px;height:100px;margin:0 auto 20px}
+.splash-name{font-size:53px;font-weight:900;letter-spacing:-3px}
+.splash-name span{color:#a96839}
+.splash-tag{color:#75675a;margin:8px 0 30px}
+.enter{
+ background:#49372b;color:white;border:1px solid #49372b;
+ padding:13px 27px;font-weight:700
+}
+
+/* Main layout */
+#app{max-width:1120px;margin:auto;padding:20px 17px 45px}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:25px;flex-wrap:wrap
+}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.iconbtn,.secondary{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--text);padding:9px 12px
+}
+.hero{
+ background:#352a22;color:#fff;
+ padding:29px;margin-bottom:22px;border:1px solid #49392d
+}
+.hero h1{font-size:29px;line-height:1.25;margin:0 0 9px}
+.hero p{margin:0;color:#e4d9cd}
+.search{
+ width:100%;padding:14px;
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--text);margin-bottom:18px
+}
+.section-title{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin:25px 0 13px
+}
+.section-title h2{font-size:20px;margin:0}
+.muted{color:var(--muted);font-size:13px}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px
+}
+.tile{
+ border:1px solid var(--border);background:var(--panel);
+ color:var(--text);padding:17px;text-align:right;
+ min-height:122px;display:block;width:100%
+}
+.tile:hover,.tool:hover{border-color:var(--accent)}
+.tile .symbol{display:block;margin-bottom:12px;color:var(--accent)}
+.tile strong{display:block;font-size:15px}
+.tile small{display:block;color:var(--muted);margin-top:5px}
+.tool-list{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:11px
+}
+.tool{
+ background:var(--panel);border:1px solid var(--border);
+ padding:15px;text-align:right;color:var(--text)
+}
+.tool strong{display:block;margin-bottom:5px}
+.tool small{color:var(--muted)}
+.panel{
+ background:var(--panel);border:1px solid var(--border);
+ padding:19px;margin:14px 0
+}
+.back{
+ background:none;border:0;color:var(--accent);
+ font-weight:700;padding:9px 0
+}
+.primary{
+ background:var(--accent);color:white;border:1px solid var(--accent);
+ padding:12px 17px;font-weight:700;margin:7px 4px 7px 0
+}
+.primary:hover{filter:brightness(.9)}
+.danger{
+ background:transparent;border:1px solid var(--danger);
+ color:var(--danger);padding:7px 10px
+}
+.field,.search{
+ border:1px solid var(--border);background:var(--panel2);
+ color:var(--text);padding:12px;margin:7px 0;width:100%
+}
+input[type=file]{
+ width:100%;padding:13px;border:1px dashed var(--muted);
+ color:var(--text);background:var(--panel2);margin:8px 0
+}
+.drop{
+ border:1px dashed var(--accent);padding:14px;
+ margin:10px 0;text-align:center;color:var(--muted)
+}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:0}
+.result{
+ padding:13px;background:var(--panel2);margin:10px 0;
+ overflow-wrap:anywhere
+}
+.stat{
+ display:inline-block;background:var(--panel2);
+ border:1px solid var(--border);padding:6px 9px;
+ margin:3px;font-size:13px
+}
+.progress{height:7px;background:var(--border);overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:var(--accent2)}
+.notice{
+ border-right:3px solid var(--accent2);padding:11px;
+ background:var(--panel2);font-size:13px;color:var(--muted)
+}
+.history-item{
+ display:flex;justify-content:space-between;gap:10px;
+ align-items:center;border-bottom:1px solid var(--border);padding:12px 0
+}
+footer{
+ border-top:1px solid var(--border);padding-top:22px;
+ text-align:center;color:var(--muted);font-size:13px;margin-top:38px
+}
+.footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-bottom:12px}
+footer button{background:none;border:0;color:var(--accent);text-decoration:underline}
+
+/* Accessibility */
+#accessButton{
+ position:fixed;bottom:18px;left:18px;z-index:1000;
+ background:#352a22;color:white;border:2px solid white;
+ width:50px;height:50px;font-size:23px
+}
+#accessPanel{
+ position:fixed;bottom:78px;left:18px;z-index:1001;
+ width:min(310px,calc(100vw - 36px));
+ background:var(--panel);color:var(--text);
+ border:2px solid var(--accent);padding:16px;
+ box-shadow:var(--shadow)
+}
+#accessPanel button{
+ width:100%;padding:10px;margin:4px 0;
+ border:1px solid var(--border);background:var(--panel2);color:var(--text)
+}
+body.high-contrast{
+ --bg:#000;--panel:#000;--panel2:#111;
+ --text:#fff;--muted:#fff;--border:#fff;
+ --accent:#ffdf00;--accent2:#ffdf00
+}
+body.underline-links a,body.underline-links button:not(.primary){text-decoration:underline}
+@media(max-width:550px){
+ #app{padding:14px 12px 35px}
+ .hero{padding:21px}
+ .hero h1{font-size:25px}
+ .brand-name{font-size:25px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+@media print{
+ #accessButton,#accessPanel,header,footer,.back{display:none!important}
+ body{background:white;color:black}
+}
 </style>
 </head>
+
 <body>
-<div class="box">
-<h1>BonBon Split</h1>
-<p>חלוקת סרטונים לחלקים של עד 50MB</p>
-<input id="file" type="file" accept="video/*,.mp4,.mkv,.mov">
-<button id="start">בחר סרטון והתחל</button>
-<progress id="progress" value="0" max="100" hidden></progress>
-<div id="status">בחר סרטון כדי להתחיל</div>
-<a id="download" class="download" hidden>הורד חלק</a>
-<button id="next" hidden>המשך לחלק הבא</button>
-<p class="note">העיבוד מתבצע במכשיר. מומלץ להשאיר את Chrome פתוח ולחבר את הטלפון לחשמל.</p>
+
+<section id="splash">
+ <div class="splash-inner">
+  <svg class="splash-logo" viewBox="0 0 100 100" aria-label="סמל פרלין BonBon" role="img">
+   <path d="M17 58 Q13 25 50 15 Q87 25 83 58 Q80 87 50 88 Q20 87 17 58Z" fill="#533120"/>
+   <path d="M23 40 Q50 22 77 40 M20 52 Q50 34 80 52" fill="none" stroke="#c18b57" stroke-width="4"/>
+   <ellipse cx="50" cy="87" rx="30" ry="3" fill="#b9a18a" opacity=".5"/>
+  </svg>
+  <div class="splash-name">Bon<span>Bon</span></div>
+  <div class="splash-tag">כלים דיגיטליים. פשוט לעבוד.</div>
+  <p>כלים שימושיים לקבצים, תמונות, סרטונים וטקסט.</p>
+  <button class="enter" onclick="enterApp()">כניסה לאתר</button>
+ </div>
+</section>
+
+<main id="app" class="hidden">
+
+<header>
+ <div class="brand-logo">
+  <svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true">
+   <path d="M17 58 Q13 25 50 15 Q87 25 83 58 Q80 87 50 88 Q20 87 17 58Z" fill="#533120"/>
+   <path d="M23 40 Q50 22 77 40 M20 52 Q50 34 80 52" fill="none" stroke="#c18b57" stroke-width="4"/>
+  </svg>
+  <div class="brand-name">Bon<span>Bon</span></div>
+ </div>
+ <div class="actions">
+  <button class="iconbtn" onclick="toggleTheme()" aria-label="החלפת ערכת צבעים">◐</button>
+  <button class="iconbtn" onclick="toggleLanguage()" id="langBtn">EN</button>
+  <button class="iconbtn" onclick="showPage('favorites')" aria-label="מועדפים">☆</button>
+  <button class="iconbtn" onclick="showPage('history')" aria-label="היסטוריה">היסטוריה</button>
+ </div>
+</header>
+
+<div id="home">
+ <section class="hero">
+  <h1 id="heroTitle">כלי עבודה דיגיטליים במקום אחד</h1>
+  <p id="heroText">כלים שימושיים לעבודה עם תמונות, סרטונים, מסמכים וקבצים.</p>
+ </section>
+
+ <input class="search" id="search" placeholder="חיפוש כלי..." aria-label="חיפוש כלי" oninput="renderSearch()">
+
+ <div id="searchResults" class="hidden"></div>
+
+ <div id="homeContent">
+  <div class="section-title">
+   <h2>קטגוריות</h2>
+   <span class="muted">בחר תחום עבודה</span>
+  </div>
+  <div class="grid" id="categories"></div>
+
+  <div class="section-title"><h2>הכלים המועדפים</h2></div>
+  <div id="homeFavs" class="tool-list"></div>
+ </div>
 </div>
 
-<script type="module">
-import { FFmpeg } from
-"https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/esm/index.js";
-import { toBlobURL } from
-"https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/esm/index.js";
+<section id="page" class="hidden"></section>
 
+<footer>
+ <nav class="footer-links" aria-label="קישורים משפטיים">
+  <button onclick="showPage('privacy')">מדיניות פרטיות</button>
+  <button onclick="showPage('terms')">תקנון האתר</button>
+  <button onclick="showPage('accessInfo')">הצהרת נגישות</button>
+ </nav>
+ BonBon © 2026
+</footer>
+</main>
+
+<button id="accessButton" onclick="toggleAccess()" aria-label="פתיחת תפריט נגישות" aria-expanded="false">נגישות</button>
+
+<div id="accessPanel" class="hidden" role="region" aria-label="אפשרויות נגישות">
+ <h3>אפשרויות נגישות</h3>
+ <button onclick="changeFont(1)">הגדלת טקסט</button>
+ <button onclick="changeFont(-1)">הקטנת טקסט</button>
+ <button onclick="toggleContrast()">ניגודיות גבוהה</button>
+ <button onclick="toggleUnderline()">הדגשת קישורים</button>
+ <button onclick="toggleMotion()">הפחתת תנועה</button>
+ <button onclick="resetAccess()">איפוס הגדרות</button>
+ <button onclick="toggleAccess()">סגירה</button>
+</div>
+
+<script>
 const $=id=>document.getElementById(id);
-const input=$("file"),startButton=$("start"),
-status=$("status"),progress=$("progress"),
-download=$("download"),next=$("next");
 
-const MAX=50*1024*1024;
-const TARGET=38*1024*1024;
+let lang=localStorage.bbLang||"he";
+let currentCategory="";
+let historyData=JSON.parse(localStorage.bbHistory||"[]");
+let favorites=JSON.parse(localStorage.bbFavs||"[]");
+let fontScale=1;
 
-let ffmpeg=null,loaded=false,busy=false;
-let currentFile=null,duration=0,position=0;
-let partNumber=0,segmentSeconds=0,videoBitrate=700000;
-let downloadURL=null,logLines=[];
+const cats=[
+ {id:"images",icon:"▧",he:"תמונות",en:"Images",desc:"כיווץ, המרה ועריכה"},
+ {id:"video",icon:"▣",he:"סרטונים",en:"Video",desc:"כלי וידאו"},
+ {id:"pdf",icon:"▤",he:"PDF ומסמכים",en:"PDF & Documents",desc:"ניהול מסמכים"},
+ {id:"zip",icon:"▦",he:"ZIP וקבצים",en:"ZIP & Files",desc:"אריזה וניהול קבצים"},
+ {id:"audio",icon:"♫",he:"אודיו",en:"Audio",desc:"עריכת שמע"},
+ {id:"qr",icon:"▦",he:"קישורים ו־QR",en:"Links & QR",desc:"כלים שימושיים"},
+ {id:"text",icon:"T",he:"טקסט וכתיבה",en:"Text & Writing",desc:"עבודה עם טקסט"},
+ {id:"utils",icon:"⌗",he:"כלי עזר",en:"Utilities",desc:"מחשבונים וכלים"}
+];
 
-function say(s){status.textContent=s;}
+const tools=[
+ {id:"imgcompress",cat:"images",icon:"01",he:"כיווץ תמונות",en:"Compress images",desc:"הקטנת משקל תמונה",active:true},
+ {id:"imgconvert",cat:"images",icon:"02",he:"המרת תמונות",en:"Image converter",desc:"המרה ל-JPG, PNG או WEBP",active:true},
+ {id:"imgresize",cat:"images",icon:"03",he:"שינוי גודל תמונה",en:"Resize image",desc:"שינוי רוחב וגובה",active:true},
+ {id:"imgpdf",cat:"images",icon:"04",he:"תמונות ל-PDF",en:"Images to PDF",desc:"יצירת מסמך מתמונות",active:false},
+ {id:"videohtml",cat:"video",icon:"05",he:"סרטון לקובץ HTML יחיד",en:"Video to HTML",desc:"הטמעת הסרטון בקובץ יחיד",active:true},
+ {id:"videocompress",cat:"video",icon:"06",he:"כיווץ סרטונים",en:"Compress video",desc:"דורש בדיקת תאימות",active:false},
+ {id:"videocut",cat:"video",icon:"07",he:"חיתוך סרטון",en:"Trim video",desc:"עריכת קטעים",active:false},
+ {id:"videoaudio",cat:"video",icon:"08",he:"חילוץ אודיו מסרטון",en:"Extract audio",desc:"שמירת פס הקול",active:false},
+ {id:"pdfmerge",cat:"pdf",icon:"09",he:"איחוד קובצי PDF",en:"Merge PDFs",desc:"חיבור מסמכים",active:false},
+ {id:"pdfsplit",cat:"pdf",icon:"10",he:"פיצול PDF",en:"Split PDF",desc:"חלוקה לעמודים",active:false},
+ {id:"pdfimages",cat:"pdf",icon:"11",he:"PDF לתמונות",en:"PDF to images",desc:"ייצוא עמודים כתמונות",active:false},
+ {id:"zipcreate",cat:"zip",icon:"12",he:"יצירת קובץ ZIP",en:"Create ZIP",desc:"אריזת קבצים לקובץ אחד",active:true},
+ {id:"zipextract",cat:"zip",icon:"13",he:"פתיחת ZIP",en:"Extract ZIP",desc:"חילוץ קבצים",active:false},
+ {id:"rename",cat:"zip",icon:"14",he:"שינוי שמות קבצים",en:"Batch rename",desc:"שינוי שמות לקבוצה",active:false},
+ {id:"audiotrim",cat:"audio",icon:"15",he:"חיתוך אודיו",en:"Trim audio",desc:"עריכת קובץ שמע",active:false},
+ {id:"qrgen",cat:"qr",icon:"16",he:"יצירת QR",en:"QR generator",desc:"יצירת קוד לסריקה",active:false},
+ {id:"textcount",cat:"text",icon:"17",he:"ספירת מילים ותווים",en:"Word & character count",desc:"ניתוח טקסט",active:true},
+ {id:"textcompare",cat:"text",icon:"18",he:"השוואת טקסטים",en:"Compare texts",desc:"בדיקת הבדלים",active:true},
+ {id:"textcase",cat:"text",icon:"19",he:"שינוי אותיות",en:"Change text case",desc:"אותיות גדולות וקטנות",active:true},
+ {id:"percent",cat:"utils",icon:"20",he:"מחשבון אחוזים",en:"Percentage calculator",desc:"חישוב אחוז מתוך מספר",active:true},
+ {id:"random",cat:"utils",icon:"21",he:"מחולל מספרים אקראיים",en:"Random number",desc:"בחירת מספר בטווח",active:true}
+];
 
-async function loadEngine(){
- if(loaded)return;
-
- say("טוען מנוע וידאו... נא להמתין.");
-
- ffmpeg=new FFmpeg();
-
- ffmpeg.on("log",({message})=>{
-  logLines.push(message);
-  if(logLines.length>300)logLines.shift();
- });
-
- const base="https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
-
- await ffmpeg.load({
-  coreURL:await toBlobURL(base+"/ffmpeg-core.js","text/javascript"),
-  wasmURL:await toBlobURL(base+"/ffmpeg-core.wasm","application/wasm")
- });
-
- loaded=true;
-}
-
-function readDurationFromLogs(){
- for(const line of logLines){
-  const m=line.match(/Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)/);
-  if(m){
-   return Number(m[1])*3600+Number(m[2])*60+Number(m[3]);
-  }
- }
- return 0;
-}
-
-async function detectDuration(){
- logLines=[];
- say("מזהה את משך הסרטון באמצעות FFmpeg...");
-
- try{
-  await ffmpeg.exec(["-i","/input/source.mp4"]);
- }catch(e){}
-
- const d=readDurationFromLogs();
- if(!d)throw new Error("לא הצלחתי לזהות את משך הסרטון");
- return d;
-}
-
-async function begin(){
- if(busy)return;
-
- const file=input.files[0];
- if(!file){say("בחר סרטון קודם");return;}
-
- busy=true;
- startButton.disabled=true;
- download.hidden=true;
- next.hidden=true;
- progress.hidden=false;
- progress.value=0;
-
- try{
-  currentFile=file;
-  position=0;
-  partNumber=0;
-
-  await loadEngine();
-
-  say("מחבר את הסרטון למנוע העיבוד...");
-
-  try{await ffmpeg.unmount("/input");}catch(e){}
-  try{await ffmpeg.deleteDir("/input");}catch(e){}
-
-  await ffmpeg.createDir("/input");
-
-  // קריאת קובץ המקור דרך WORKERFS בלי להעתיק את כולו לזיכרון
-  await ffmpeg.mount("WORKERFS",{files:[file]},"/input");
-
-  duration=await detectDuration();
-
-  const sourceRate=(file.size*8)/duration;
-
-  videoBitrate=Math.floor(
-   Math.max(250000,Math.min(1800000,sourceRate*0.85))
-  );
-
-  segmentSeconds=Math.max(
-   5,
-   TARGET*8/(videoBitrate+96000)*0.85
-  );
-
-  say("הסרטון זוהה. מתחיל ליצור חלקים...");
-  await makePart();
-
- }catch(e){
-  say("שגיאה: "+e.message+
-  ". ייתכן שהמנוע לא נטען או שהטלפון לא תומך בעיבוד הזה.");
-  busy=false;
-  startButton.disabled=false;
- }
-}
-
-async function makePart(){
- if(position>=duration){
-  say("החלוקה הסתיימה!");
-  progress.value=100;
-  next.hidden=true;
-  busy=false;
-  startButton.disabled=false;
-  return;
- }
-
- if(downloadURL){
-  URL.revokeObjectURL(downloadURL);
-  downloadURL=null;
- }
-
- download.hidden=true;
- next.hidden=true;
- partNumber++;
-
- let length=Math.min(segmentSeconds,duration-position);
- let output=null;
-
- try{
-  let success=false;
-
-  for(let attempt=1;attempt<=6;attempt++){
-   try{await ffmpeg.deleteFile("/part.mp4");}catch(e){}
-
-   say("מכין חלק "+partNumber+
-       " — ניסיון "+attempt+" מתוך 6");
-
-   const result=await ffmpeg.exec([
-    "-y",
-    "-ss",String(position),
-    "-i","/input/source.mp4",
-    "-t",String(length),
-    "-map","0:v:0",
-    "-map","0:a?",
-    "-sn","-dn",
-    "-c:v","libx264",
-    "-preset","ultrafast",
-    "-b:v",String(videoBitrate),
-    "-maxrate",String(videoBitrate),
-    "-bufsize",String(videoBitrate*2),
-    "-pix_fmt","yuv420p",
-    "-c:a","aac",
-    "-b:a","96k",
-    "-ac","2",
-    "-movflags","+faststart",
-    "-avoid_negative_ts","make_zero",
-    "/part.mp4"
-   ]);
-
-   if(result!==0){
-    throw new Error("FFmpeg נכשל ביצירת החלק");
-   }
-
-   output=await ffmpeg.readFile("/part.mp4");
-
-   if(output.length<=MAX){
-    success=true;
-    break;
-   }
-
-   length*=0.70;
-  }
-
-  if(!success){
-   throw new Error("לא הצלחנו ליצור חלק קטן מ־50MB");
-  }
-
-  const blob=new Blob([output],{type:"video/mp4"});
-  downloadURL=URL.createObjectURL(blob);
-
-  download.href=downloadURL;
-  download.download="BonBon_Part_"+
-   String(partNumber).padStart(3,"0")+".mp4";
-  download.textContent="הורד חלק "+partNumber+
-   " — "+(output.length/1048576).toFixed(1)+"MB";
-  download.hidden=false;
-
-  position+=length;
-  progress.value=Math.min(100,position/duration*100);
-
-  say("חלק "+partNumber+" מוכן! "+
-   (output.length/1048576).toFixed(1)+
-   "MB. הורד אותו ואז לחץ על המשך.");
-
-  next.textContent=position>=duration?"סיום":"המשך לחלק הבא";
-  next.hidden=false;
-
- }catch(e){
-  say("שגיאה ביצירת חלק "+partNumber+": "+e.message);
-  busy=false;
-  startButton.disabled=false;
- }
-}
-
-next.onclick=async()=>{
- if(!busy)return;
- next.disabled=true;
- try{
-  await makePart();
- }finally{
-  next.disabled=false;
- }
+const translations={
+ he:{home:"כלי עבודה דיגיטליים במקום אחד",desc:"כלים שימושיים לעבודה עם תמונות, סרטונים, מסמכים וקבצים.",search:"חיפוש כלי...",back:"חזרה",run:"פתח כלי",soon:"בפיתוח"},
+ en:{home:"Digital tools in one place",desc:"Useful tools for images, video, documents and files.",search:"Search tools...",back:"Back",run:"Open tool",soon:"In development"}
 };
 
-startButton.onclick=begin;
+function name(x){return x[lang]||x.he}
+function tr(k){return translations[lang][k]||k}
+
+function enterApp(){
+ $("splash").classList.add("hidden");
+ $("app").classList.remove("hidden");
+ localStorage.bbEntered="1";
+ renderHome();
+}
+if(localStorage.bbEntered==="1")enterApp();
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.bbTheme=document.body.classList.contains("dark")?"dark":"light";
+}
+if(localStorage.bbTheme==="dark")document.body.classList.add("dark");
+
+function toggleLanguage(){
+ lang=lang==="he"?"en":"he";
+ localStorage.bbLang=lang;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="he"?"rtl":"ltr";
+ $("langBtn").textContent=lang==="he"?"EN":"עברית";
+ renderHome();
+}
+
+function renderHome(){
+ $("heroTitle").textContent=tr("home");
+ $("heroText").textContent=tr("desc");
+ $("search").placeholder=tr("search");
+ $("categories").innerHTML=cats.map(c=>`
+ <button class="tile" onclick="openCategory('${c.id}')">
+ <span class="symbol" aria-hidden="true">${c.icon}</span>
+ <strong>${name(c)}</strong><small>${c.desc}</small>
+ </button>`).join("");
+
+ $("homeFavs").innerHTML=favorites.length?
+ favorites.map(id=>toolCard(id)).join(""):
+ '<div class="muted">עדיין לא נשמרו כלים מועדפים.</div>';
+
+ $("home").classList.remove("hidden");
+ $("page").classList.add("hidden");
+ $("searchResults").classList.add("hidden");
+ $("homeContent").classList.remove("hidden");
+}
+
+function toolCard(id){
+ let x=tools.find(z=>z.id===id);
+ if(!x)return "";
+ return `<button class="tool" onclick="openTool('${x.id}')">
+ <strong>${x.icon} · ${name(x)}</strong><small>${x.desc}</small>
+ </button>`;
+}
+
+function openCategory(id){
+ currentCategory=id;
+ let c=cats.find(x=>x.id===id);
+ $("home").classList.add("hidden");
+ $("page").classList.remove("hidden");
+ $("page").innerHTML=`
+ <button class="back" onclick="renderHome()">← ${tr("back")}</button>
+ <h2>${name(c)}</h2><p class="muted">${c.desc}</p>
+ <div class="tool-list">
+ ${tools.filter(x=>x.cat===id).map(x=>`
+ <div class="tool">
+ <div class="row">
+ <div><strong>${x.icon} · ${name(x)}</strong><small>${x.desc}</small></div>
+ <button class="iconbtn" aria-label="שינוי מועדפים" onclick="toggleFav('${x.id}')">${favorites.includes(x.id)?"★":"☆"}</button>
+ </div>
+ <button class="primary" onclick="openTool('${x.id}')">${x.active?tr("run"):tr("soon")}</button>
+ </div>`).join("")}
+ </div>`;
+}
+
+function renderSearch(){
+ let q=$("search").value.trim().toLowerCase();
+ if(!q){
+ $("searchResults").classList.add("hidden");
+ $("homeContent").classList.remove("hidden");
+ return;
+ }
+ $("homeContent").classList.add("hidden");
+ $("searchResults").classList.remove("hidden");
+ let found=tools.filter(x=>(x.he+" "+x.en+" "+x.desc).toLowerCase().includes(q));
+ $("searchResults").innerHTML=`
+ <h2>תוצאות חיפוש</h2>
+ <div class="tool-list">
+ ${found.length?found.map(x=>`
+ <div class="tool"><strong>${x.icon} · ${name(x)}</strong>
+ <small>${x.desc}</small>
+ <button class="primary" onclick="openTool('${x.id}')">${x.active?tr("run"):tr("soon")}</button>
+ </div>`).join(""):"לא נמצאו תוצאות."}
+ </div>`;
+}
+
+function toggleFav(id){
+ favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
+ localStorage.bbFavs=JSON.stringify(favorites);
+ if(currentCategory)openCategory(currentCategory);else renderHome();
+}
+
+function showPage(which){
+ $("home").classList.add("hidden");
+ $("page").classList.remove("hidden");
+
+ if(which==="favorites"){
+ $("page").innerHTML=`
+ <button class="back" onclick="renderHome()">← ${tr("back")}</button>
+ <h2>כלים מועדפים</h2>
+ <div class="tool-list">
+ ${favorites.map(id=>{
+ let x=tools.find(t=>t.id===id);if(!x)return "";
+ return `<div class="tool"><strong>${name(x)}</strong>
+ <button class="primary" onclick="openTool('${id}')">פתח</button>
+ <button class="danger" onclick="toggleFav('${id}')">הסר</button></div>`;
+ }).join("")||"אין עדיין כלים מועדפים."}
+ </div>`;
+ }
+ if(which==="history")renderHistory();
+ if(which==="privacy")legalPage("privacy");
+ if(which==="terms")legalPage("terms");
+ if(which==="accessInfo")legalPage("accessInfo");
+}
+
+function legalPage(type){
+ let content="";
+ if(type==="privacy"){
+ content=`
+ <h2>מדיניות פרטיות</h2>
+ <p><b>עדכון אחרון: דצמבר 2026</b></p>
+ <p>מדיניות זו מסבירה כיצד אתר BonBon מטפל במידע בעת השימוש בכלים המוצעים בו.</p>
+ <h3>מידע וקבצים</h3>
+ <p>כלי העיבוד שבאתר מתוכננים לפעול בדפדפן במכשיר המשתמש. לפי הקוד הנוכחי, פעולות העיבוד אינן שולחות את תוכן הקבצים לשרת חיצוני.</p>
+ <p>עם זאת, בעת טעינת האתר שרת האחסון עשוי לקבל מידע טכני הנדרש להצגת האתר, בהתאם לספק האחסון ולהגדרותיו.</p>
+ <h3>אחסון מקומי</h3>
+ <p>האתר שומר בדפדפן העדפות שימוש, כגון ערכת צבעים, שפה, מועדפים והיסטוריית פעולות, באמצעות localStorage. מידע זה נשמר במכשיר ואינו נמחק בהכרח עם סגירת הדפדפן.</p>
+ <h3>צדדים שלישיים</h3>
+ <p>יש לעדכן סעיף זה אם יתווספו בעתיד שירותי מדידה, פרסום, ניתוח שימוש או שירותים חיצוניים.</p>
+ <h3>יצירת קשר</h3>
+ <p>בעל האתר: [יש להשלים שם עסק או בעלים].</p>
+ <p>דוא"ל לפניות פרטיות: [יש להשלים כתובת דוא"ל].</p>
+ <p class="notice">לפני פרסום האתר יש לאמת את המדיניות מול אופן הפעילות בפועל, ספק האחסון והדין החל.</p>`;
+ }
+ if(type==="terms"){
+ content=`
+ <h2>תקנון האתר</h2>
+ <p><b>עדכון אחרון: דצמבר 2026</b></p>
+ <h3>כללי</h3>
+ <p>אתר BonBon מציע כלי עזר דיגיטליים לעבודה עם קבצים, תמונות, סרטונים וטקסטים.</p>
+ <h3>אחריות המשתמש</h3>
+ <p>המשתמש אחראי לוודא שיש לו זכויות להשתמש בקבצים שהוא מעבד. מומלץ לשמור עותק מקורי של קבצים חשובים לפני ביצוע פעולות.</p>
+ <h3>מגבלות השירות</h3>
+ <p>הכלים מסופקים כפי שהם. תאימות, מהירות ותוצאות עשויות להשתנות בהתאם למכשיר, לדפדפן ולגודל הקובץ.</p>
+ <h3>שימוש אסור</h3>
+ <p>אין להשתמש באתר לצורך הפרת זכויות, פגיעה באחרים או ביצוע פעולה בלתי חוקית.</p>
+ <h3>שינויים בשירות</h3>
+ <p>מפעילי האתר רשאים לעדכן כלים, לתקן תקלות ולשנות את השירות בכפוף לדין החל.</p>
+ <h3>פרטי מפעיל האתר</h3>
+ <p>[יש להשלים שם מלא או שם עסק, כתובת ופרטי קשר נדרשים].</p>
+ <p class="notice">זהו נוסח ראשוני בלבד ולא תקנון משפטי מאושר. יש להשלים פרטים ולבדוק אותו משפטית לפני השקה.</p>`;
+ }
+ if(type==="accessInfo"){
+ content=`
+ <h2>הצהרת נגישות</h2>
+ <p>אנו שואפים לאפשר שימוש נוח באתר BonBon למגוון משתמשים.</p>
+ <p>באתר קיימות אפשרויות לשינוי גודל הטקסט, ניגודיות, הדגשת קישורים והפחתת תנועה.</p>
+ <p>ניתן לנווט בחלקים מהאתר באמצעות מקלדת ולהשתמש בתוויות נגישות ברכיבים המרכזיים.</p>
+ <h3>דיווח על בעיית נגישות</h3>
+ <p>רכז/ת נגישות: [יש להשלים שם ופרטי קשר].</p>
+ <p>דוא"ל: [יש להשלים כתובת].</p>
+ <p class="notice">יש לבצע בדיקת נגישות מלאה, להשלים פרטי רכז נגישות ולוודא את דרישות הדין לפני פרסום ההצהרה.</p>`;
+ }
+ $("page").innerHTML=`
+ <button class="back" onclick="renderHome()">← ${tr("back")}</button>
+ <article class="panel">${content}</article>`;
+}
+
+function saveHistory(title,detail){
+ historyData.unshift({id:Date.now()+Math.random(),title,detail,date:new Date().toLocaleString()});
+ historyData=historyData.slice(0,60);
+ localStorage.bbHistory=JSON.stringify(historyData);
+}
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderHistory(){
+ $("page").innerHTML=`
+ <button class="back" onclick="renderHome()">← ${tr("back")}</button>
+ <h2>היסטוריית פעולות</h2>
+ <div class="panel">
+ ${historyData.map(h=>`
+ <div class="history-item">
+ <div><strong>${escapeHTML(h.title)}</strong>
+ <div class="muted">${escapeHTML(h.detail)} · ${escapeHTML(h.date)}</div></div>
+ <button class="danger" onclick="deleteHistory('${h.id}')">מחק</button>
+ </div>`).join("")||"אין עדיין פעולות בהיסטוריה."}
+ <button class="secondary" onclick="clearHistory()">נקה היסטוריה</button>
+ </div>`;
+}
+function deleteHistory(id){
+ historyData=historyData.filter(x=>String(x.id)!==String(id));
+ localStorage.bbHistory=JSON.stringify(historyData);
+ renderHistory();
+}
+function clearHistory(){
+ if(confirm("למחוק את כל ההיסטוריה?")){
+ historyData=[];localStorage.bbHistory="[]";renderHistory();
+ }
+}
+
+function openTool(id){
+ let x=tools.find(z=>z.id===id);
+ $("home").classList.add("hidden");
+ $("page").classList.remove("hidden");
+ currentCategory=x.cat;
+
+ if(!x.active){
+ $("page").innerHTML=`
+ <button class="back" onclick="openCategory('${x.cat}')">← חזרה</button>
+ <div class="panel"><h2>${name(x)}</h2><p>הכלי עדיין בפיתוח.</p></div>`;
+ return;
+ }
+
+ let content="";
+ if(["imgcompress","imgconvert","imgresize"].includes(id))content=imageTool(id);
+ else if(id==="videohtml")content=videoTool();
+ else if(id==="zipcreate")content=zipTool();
+ else if(id==="textcount")content=`
+ <textarea id="textInput" class="field" rows="7" placeholder="הדבק כאן טקסט..."></textarea>
+ <button class="primary" onclick="countText()">חשב</button><div id="output"></div>`;
+ else if(id==="textcompare")content=`
+ <textarea id="textA" class="field" rows="5" placeholder="טקסט ראשון"></textarea>
+ <textarea id="textB" class="field" rows="5" placeholder="טקסט שני"></textarea>
+ <button class="primary" onclick="compareText()">השווה</button><div id="output"></div>`;
+ else if(id==="textcase")content=`
+ <textarea id="textInput" class="field" rows="6" placeholder="הטקסט שלך"></textarea>
+ <div class="row">
+ <button class="primary" onclick="changeCase('upper')">UPPERCASE</button>
+ <button class="primary" onclick="changeCase('lower')">lowercase</button>
+ </div><div id="output"></div>`;
+ else if(id==="percent")content=`
+ <label for="percentValue">כמה אחוזים?</label>
+ <input id="percentValue" type="number" class="field" placeholder="15">
+ <label for="percentBase">מתוך איזה מספר?</label>
+ <input id="percentBase" type="number" class="field" placeholder="200">
+ <button class="primary" onclick="calcPercent()">חשב</button><div id="output"></div>`;
+ else if(id==="random")content=`
+ <div class="row">
+ <input id="randMin" type="number" class="field" value="1" aria-label="מספר מינימלי">
+ <input id="randMax" type="number" class="field" value="100" aria-label="מספר מקסימלי">
+ </div>
+ <button class="primary" onclick="randomNumber()">הגרל מספר</button><div id="output"></div>`;
+
+ $("page").innerHTML=`
+ <button class="back" onclick="openCategory('${x.cat}')">← חזרה</button>
+ <div class="panel"><h2>${name(x)}</h2><p class="muted">${x.desc}</p>${content}</div>`;
+}
+
+function imageTool(id){
+ let extra="";
+ if(id==="imgcompress")extra=`
+ <label for="quality">איכות תמונה: <b id="qualityLabel">82%</b></label>
+ <input id="quality" class="field" type="range" min="35" max="95" value="82"
+ oninput="$('qualityLabel').textContent=this.value+'%'">
+ <p class="muted">איכות גבוהה יותר עשויה להגדיל את משקל הקובץ.</p>`;
+ if(id==="imgresize")extra=`
+ <div class="row">
+ <input id="imgW" type="number" class="field" placeholder="רוחב בפיקסלים">
+ <input id="imgH" type="number" class="field" placeholder="גובה בפיקסלים">
+ </div>`;
+ if(id==="imgconvert")extra=`
+ <label for="imgFormat">פורמט יעד</label>
+ <select id="imgFormat" class="field">
+ <option value="image/jpeg">JPG</option>
+ <option value="image/png">PNG</option>
+ <option value="image/webp">WEBP</option>
+ </select>`;
+ return `
+ <input id="files" type="file" accept="image/*" multiple>
+ <div class="drop">ניתן לבחור מספר תמונות יחד.</div>
+ ${extra}
+ <button class="primary" onclick="processImages('${id}')">עבד תמונות</button>
+ <div id="output"></div>`;
+}
+
+async function processImages(id){
+ let files=[...$("files").files];
+ if(!files.length)return alert("בחר תמונות קודם.");
+ let out=$("output");out.innerHTML="";
+ let q=Number($("quality")?.value||82)/100;
+
+ for(let file of files){
+ try{
+ let bitmap=await createImageBitmap(file);
+ let canvas=document.createElement("canvas");
+ let w=bitmap.width,h=bitmap.height;
+ if(id==="imgresize"){
+ w=Number($("imgW").value)||w;
+ h=Number($("imgH").value)||h;
+ }
+ if(w<=0||h<=0)throw Error("מידות לא תקינות");
+ let scale=Math.min(1,5000/Math.max(w,h));
+ w=Math.round(w*scale);h=Math.round(h*scale);
+ canvas.width=w;canvas.height=h;
+ canvas.getContext("2d").drawImage(bitmap,0,0,w,h);
+ bitmap.close();
+
+ let type=id==="imgconvert"?$("imgFormat").value:"image/jpeg";
+ let blob=await new Promise(resolve=>canvas.toBlob(resolve,type,q));
+ if(!blob)throw Error("לא ניתן ליצור קובץ");
+ let url=URL.createObjectURL(blob);
+ let ext=type==="image/png"?".png":type==="image/webp"?".webp":".jpg";
+ let a=document.createElement("a");
+ a.href=url;
+ a.download=file.name.replace(/\.[^.]+$/,"")+ext;
+ a.textContent="הורד "+a.download;
+ a.className="primary";
+ a.style.display="inline-block";
+ out.append(a);
+ let saved=Math.max(0,100-blob.size/file.size*100);
+ out.insertAdjacentHTML("beforeend",`
+ <div class="result"><b>${escapeHTML(file.name)}</b><br>
+ <span class="stat">מקורי: ${formatSize(file.size)}</span>
+ <span class="stat">חדש: ${formatSize(blob.size)}</span>
+ <span class="stat">חיסכון: ${saved.toFixed(1)}%</span></div>`);
+ saveHistory("עיבוד תמונה",file.name+" · "+formatSize(file.size)+" → "+formatSize(blob.size));
+ }catch(e){
+ out.insertAdjacentHTML("beforeend",`<p class="muted">שגיאה: ${escapeHTML(e.message)}</p>`);
+ }
+ }
+}
+
+function videoTool(){
+ return `
+ <div class="notice">הסרטון יוטמע בתוך קובץ HTML יחיד. הקובץ שייווצר עשוי להיות גדול משמעותית מהסרטון המקורי. קבצים גדולים עלולים להיכשל עקב מגבלות זיכרון הדפדפן.</div>
+ <input id="videoFile" type="file" accept="video/*">
+ <button class="primary" onclick="makeVideoHTML()">צור HTML</button>
+ <div class="progress"><div id="videoProgress"></div></div>
+ <div id="videoStatus" class="result">בחר סרטון כדי להתחיל.</div>`;
+}
+
+async function makeVideoHTML(){
+ const f=$("videoFile").files[0];
+ if(!f)return alert("בחר סרטון.");
+ if(f.size>5*1024**3)return alert("הקובץ גדול מיעד 5GB.");
+ if(!f.type.startsWith("video/"))return alert("בחר קובץ וידאו.");
+ let status=$("videoStatus"),bar=$("videoProgress");
+ status.textContent="מתחיל לקרוא את הסרטון...";
+ try{
+ const reader=f.stream().getReader();
+ let chunks=[],carry=new Uint8Array(0),done=0;
+ const b64=bytes=>{
+ let s="";
+ for(let i=0;i<bytes.length;i+=0x8000)
+ s+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+ return btoa(s);
+ };
+ while(true){
+ const r=await reader.read();
+ if(r.done)break;
+ let data=new Uint8Array(carry.length+r.value.length);
+ data.set(carry);data.set(r.value,carry.length);
+ let usable=data.length-data.length%3;
+ if(usable)chunks.push(b64(data.subarray(0,usable)));
+ carry=data.slice(usable);done+=r.value.length;
+ let pct=done/f.size*100;
+ bar.style.width=pct+"%";
+ status.textContent="מעבד: "+pct.toFixed(1)+"% · "+formatSize(done);
+ }
+ if(carry.length)chunks.push(b64(carry));
+ const mime=f.type||"video/mp4";
+ const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(f.name)+'</title><style>body{margin:0;background:#111;color:white;font-family:Arial;text-align:center;padding:20px}video{width:100%;max-height:85vh}</style></head><body><h3>'+escapeHTML(f.name)+'</h3><video controls playsinline preload="metadata" src="data:'+mime+';base64,'+chunks.join("")+'"></video></body></html>';
+ const blob=new Blob([html],{type:"text/html"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download=f.name.replace(/\.[^.]+$/,"")+".html";
+ a.textContent="הורד HTML ("+formatSize(blob.size)+")";
+ a.className="primary";
+ status.textContent="הקובץ מוכן: ";
+ status.append(a);
+ saveHistory("יצירת HTML מסרטון",f.name);
+ }catch(e){
+ status.textContent="העיבוד נכשל: "+e.message;
+ }
+}
+
+function zipTool(){
+ return `
+ <div class="notice">הקבצים נארזים בארכיון ZIP ללא דחיסה נוספת.</div>
+ <input id="zipFiles" type="file" multiple>
+ <button class="primary" onclick="createZip()">צור ZIP והורד</button>
+ <div id="output"></div>`;
+}
+function crc32(data){
+ let c=~0;
+ for(let b of data){
+ c^=b;
+ for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);
+ }
+ return (~c)>>>0;
+}
+function u16(n){return [n&255,(n>>>8)&255]}
+function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255]}
+
+async function createZip(){
+ let files=[...$("zipFiles").files];
+ if(!files.length)return alert("בחר קבצים.");
+ if(files.length>65535)return alert("מספר הקבצים גדול מדי.");
+ let local=[],central=[],offset=0;
+ try{
+ for(let f of files){
+ if(f.size>0xffffffff)throw Error("קובץ גדול מדי לפורמט ZIP זה.");
+ let data=new Uint8Array(await f.arrayBuffer());
+ let nameBytes=new TextEncoder().encode(f.name);
+ if(nameBytes.length>65535)throw Error("שם קובץ ארוך מדי.");
+ let crc=crc32(data);
+ let lh=new Uint8Array([
+ ...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),
+ ...u16(0),...u16(0),...u32(crc),...u32(data.length),
+ ...u32(data.length),...u16(nameBytes.length),...u16(0),...nameBytes
+ ]);
+ local.push(lh,data);
+ let ch=new Uint8Array([
+ ...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),
+ ...u16(0),...u16(0),...u16(0),...u32(crc),
+ ...u32(data.length),...u32(data.length),...u16(nameBytes.length),
+ ...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nameBytes
+ ]);
+ central.push(ch);
+ offset+=lh.length+data.length;
+ if(offset>0xffffffff)throw Error("הארכיון גדול מדי.");
+ }
+ let centralSize=central.reduce((s,x)=>s+x.length,0);
+ let end=new Uint8Array([
+ ...u32(0x06054b50),...u16(0),...u16(0),
+ ...u16(files.length),...u16(files.length),
+ ...u32(centralSize),...u32(offset),...u16(0)
+ ]);
+ let blob=new Blob([...local,...central,end],{type:"application/zip"});
+ let url=URL.createObjectURL(blob);
+ let a=document.createElement("a");
+ a.href=url;a.download="BonBon-files.zip";
+ a.textContent="הורד ZIP ("+formatSize(blob.size)+")";
+ a.className="primary";
+ $("output").replaceChildren(a);
+ saveHistory("יצירת ZIP",files.length+" קבצים · "+formatSize(blob.size));
+ }catch(e){$("output").textContent="לא ניתן ליצור ZIP: "+e.message}
+}
+
+function countText(){
+ let s=$("textInput").value;
+ let words=s.trim()?s.trim().split(/\s+/).length:0;
+ $("output").innerHTML=`
+ <div class="result">
+ <span class="stat">מילים: ${words}</span>
+ <span class="stat">תווים: ${s.length}</span>
+ <span class="stat">ללא רווחים: ${s.replace(/\s/g,"").length}</span>
+ </div>`;
+ saveHistory("ספירת טקסט",words+" מילים");
+}
+function compareText(){
+ let a=$("textA").value,b=$("textB").value;
+ let same=a===b;
+ $("output").innerHTML=`
+ <div class="result">${same?"הטקסטים זהים לחלוטין.":"הטקסטים שונים."}
+ <br>טקסט ראשון: ${a.length} תווים
+ <br>טקסט שני: ${b.length} תווים</div>`;
+ saveHistory("השוואת טקסטים",same?"זהים":"שונים");
+}
+function changeCase(type){
+ let s=$("textInput").value;
+ let result=type==="upper"?s.toUpperCase():s.toLowerCase();
+ $("output").innerHTML=`
+ <textarea id="caseResult" class="field" rows="6" readonly></textarea>
+ <button class="secondary" onclick="copyOutput()">העתק תוצאה</button>`;
+ $("caseResult").value=result;
+ saveHistory("שינוי אותיות","המרת טקסט");
+}
+function copyOutput(){
+ let x=$("caseResult");
+ if(x){
+ x.select();
+ if(navigator.clipboard&&window.isSecureContext){
+ navigator.clipboard.writeText(x.value);
+ }else document.execCommand("copy");
+ }
+}
+function calcPercent(){
+ let p=Number($("percentValue").value),n=Number($("percentBase").value);
+ if($("percentValue").value===""||$("percentBase").value===""){
+ $("output").textContent="יש להזין שני מספרים.";
+ return;
+ }
+ $("output").textContent=Number.isFinite(p*n)?`${p}% מתוך ${n} = ${(p*n/100).toLocaleString()}`:"הזן מספרים תקינים.";
+}
+function randomNumber(){
+ let a=Number($("randMin").value),b=Number($("randMax").value);
+ if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a)
+ return alert("בדוק את הטווח.");
+ let n=Math.floor(Math.random()*(b-a+1))+a;
+ $("output").innerHTML=`<div class="result"><h2>${n}</h2></div>`;
+ saveHistory("הגרלת מספר","תוצאה: "+n);
+}
+function formatSize(n){
+ if(n<1024)return n+" B";
+ if(n<1024**2)return(n/1024).toFixed(1)+" KB";
+ if(n<1024**3)return(n/1024**2).toFixed(2)+" MB";
+ return(n/1024**3).toFixed(2)+" GB";
+}
+
+/* Accessibility */
+function toggleAccess(){
+ let p=$("accessPanel"),b=$("accessButton");
+ p.classList.toggle("hidden");
+ b.setAttribute("aria-expanded",String(!p.classList.contains("hidden")));
+}
+function changeFont(direction){
+ fontScale=Math.max(.85,Math.min(1.4,fontScale+direction*.1));
+ document.documentElement.style.setProperty("--font-scale",fontScale);
+}
+function toggleContrast(){document.body.classList.toggle("high-contrast")}
+function toggleUnderline(){document.body.classList.toggle("underline-links")}
+function toggleMotion(){document.body.classList.toggle("reduce-motion")}
+function resetAccess(){
+ fontScale=1;
+ document.documentElement.style.setProperty("--font-scale",1);
+ document.body.classList.remove("high-contrast","underline-links","reduce-motion");
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&!$("accessPanel").classList.contains("hidden"))toggleAccess();
+});
 </script>
 </body>
 </html>
