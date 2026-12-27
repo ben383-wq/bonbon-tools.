@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
@@ -65,10 +64,26 @@ a{color:var(--accent)}
 button:disabled{opacity:.5;cursor:not-allowed}
 
 /* LOGO */
-.brand-logo{display:flex;align-items:center;gap:10px}
+.brand-logo{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
 .brand-symbol{width:43px;height:43px;flex-shrink:0}
-.brand-name{font-size:29px;font-weight:900;letter-spacing:-1.5px}
+.brand-name{
+ font-size:29px;
+ font-weight:900;
+ letter-spacing:-1.5px;
+ line-height:1.1;
+}
 .brand-name span{color:var(--accent)}
+.brand-subtitle{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:3px;
+ letter-spacing:.2px;
+}
 
 /* SPLASH */
 #splash{
@@ -146,46 +161,45 @@ body.dark .swipe-hint{
  50%{transform:translate(-50%,8px)}
 }
 
-/* CONTROL RAIL */
+/* TOP CONTROLS */
 #sideControls{
  position:fixed;
- left:17px;
- top:50%;
- transform:translateY(-50%);
+ top:12px;
+ left:12px;
  z-index:700;
  display:flex;
- flex-direction:column;
- gap:11px;
+ flex-direction:row;
+ gap:7px;
  align-items:center;
 }
 .rail-btn{
- width:49px;
- height:49px;
+ width:39px;
+ height:39px;
  display:flex;
  align-items:center;
  justify-content:center;
  position:relative;
- border:1px solid rgba(137,80,47,.25);
- background:rgba(255,255,255,.72);
+ border:1px solid var(--border);
+ background:rgba(255,255,255,.88);
  color:#68442e;
- box-shadow:0 4px 15px rgba(45,32,22,.07);
+ box-shadow:0 3px 10px rgba(45,32,22,.06);
  backdrop-filter:blur(12px);
  -webkit-backdrop-filter:blur(12px);
- transition:background .2s,border-color .2s,transform .2s;
+ transition:background .2s,border-color .2s;
 }
 .rail-btn:hover{
  background:#fff;
- border-color:#89502f;
- transform:translateY(-2px);
+ border-color:var(--accent);
 }
-.rail-btn:nth-child(1){border-radius:11px 11px 5px 11px}
-.rail-btn:nth-child(2){border-radius:5px 12px 12px 12px}
-.rail-btn:nth-child(3){border-radius:12px 5px 12px 12px}
-.rail-btn:nth-child(4){border-radius:12px 12px 12px 5px}
-.rail-btn svg{width:21px;height:21px;stroke:currentColor}
+.rail-btn svg{
+ width:19px;
+ height:19px;
+ stroke:currentColor;
+}
 .rail-btn .rail-label{
  position:absolute;
- left:58px;
+ top:45px;
+ left:0;
  white-space:nowrap;
  background:var(--panel);
  color:var(--text);
@@ -198,50 +212,52 @@ body.dark .swipe-hint{
 }
 .rail-btn:hover .rail-label{opacity:1}
 body.dark .rail-btn{
- background:rgba(57,48,39,.9);
+ background:rgba(57,48,39,.95);
  color:#e1b68f;
  border-color:#514438;
 }
 body.dark .rail-btn:hover{background:#493b30}
-#langBtn{font-size:12px;font-weight:800;letter-spacing:.3px}
+#langBtn{font-size:11px;font-weight:800;letter-spacing:.3px}
 
 /* APP */
 #app{
  max-width:1120px;
  margin:auto;
- padding:22px 17px 45px 82px;
+ padding:75px 17px 45px;
 }
 header{
  display:flex;
  align-items:center;
- justify-content:flex-end;
+ justify-content:flex-start;
  gap:12px;
  margin-bottom:25px;
  min-height:54px;
+ direction:rtl;
 }
-header .brand-logo{margin-right:auto}
+header .brand-logo{margin-right:0}
 .hero{display:none!important}
+
 .search{
  width:100%;
  padding:14px;
  border:1px solid var(--border);
  background:var(--panel);
  color:var(--text);
- margin-bottom:18px
+ margin-bottom:18px;
 }
 .section-title{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:10px;
- margin:25px 0 13px
+ margin:25px 0 13px;
 }
 .section-title h2{font-size:20px;margin:0}
 .muted{color:var(--muted);font-size:13px}
 .grid{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:12px
+ gap:12px;
 }
 .tile{
  border:1px solid var(--border);
@@ -259,36 +275,91 @@ header .brand-logo{margin-right:auto}
  transform:translateY(-2px);
  box-shadow:var(--shadow);
 }
-.tile .symbol{display:block;margin-bottom:12px;color:var(--accent)}
+.tile .symbol{
+ display:block;
+ margin-bottom:12px;
+ color:var(--accent);
+}
 .tile strong{display:block;font-size:15px}
 .tile small{display:block;color:var(--muted);margin-top:5px}
+
 .tool-list{
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:11px
+ gap:11px;
 }
 .tool{
+ position:relative;
  background:var(--panel);
  border:1px solid var(--border);
- padding:15px;
+ padding:17px 15px 14px;
  text-align:right;
  color:var(--text);
  transition:border-color .2s,transform .2s,box-shadow .2s;
+ min-width:0;
 }
-.tool strong{display:block;margin-bottom:5px}
-.tool small{color:var(--muted)}
+.tool strong{
+ display:block;
+ margin-bottom:6px;
+ padding-left:25px;
+}
+.tool small{
+ color:var(--muted);
+ display:block;
+ line-height:1.5;
+}
+.tool-status{
+ display:inline-block;
+ margin-top:12px;
+ font-size:11px;
+ padding:3px 7px;
+ border:1px solid var(--border);
+ color:var(--muted);
+}
+.tool-status.active{
+ color:#39724b;
+ border-color:rgba(57,114,75,.35);
+}
+body.dark .tool-status.active{
+ color:#9ed5aa;
+ border-color:rgba(158,213,170,.35);
+}
+.favorite-star{
+ position:absolute;
+ top:9px;
+ left:9px;
+ width:29px;
+ height:29px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:0;
+ border:0;
+ background:transparent;
+ color:var(--accent);
+ font-size:21px;
+ line-height:1;
+}
+.favorite-star:hover{transform:scale(1.12)}
+.tool-open{
+ display:block;
+ width:100%;
+ margin-top:12px;
+ text-align:center;
+}
+
 .panel{
  background:var(--panel);
  border:1px solid var(--border);
  padding:19px;
- margin:14px 0
+ margin:14px 0;
 }
 .back{
  background:none;
  border:0;
  color:var(--accent);
  font-weight:700;
- padding:9px 0
+ padding:9px 0;
 }
 .primary{
  background:var(--accent);
@@ -296,20 +367,20 @@ header .brand-logo{margin-right:auto}
  border:1px solid var(--accent);
  padding:12px 17px;
  font-weight:700;
- margin:7px 4px 7px 0
+ margin:7px 4px 7px 0;
 }
 .primary:hover{filter:brightness(.9)}
 .secondary{
  border:1px solid var(--border);
  background:var(--panel);
  color:var(--text);
- padding:9px 12px
+ padding:9px 12px;
 }
 .danger{
  background:transparent;
  border:1px solid var(--danger);
  color:var(--danger);
- padding:7px 10px
+ padding:7px 10px;
 }
 .field,.search{
  border:1px solid var(--border);
@@ -317,7 +388,7 @@ header .brand-logo{margin-right:auto}
  color:var(--text);
  padding:12px;
  margin:7px 0;
- width:100%
+ width:100%;
 }
 input[type=file]{
  width:100%;
@@ -325,14 +396,14 @@ input[type=file]{
  border:1px dashed var(--muted);
  color:var(--text);
  background:var(--panel2);
- margin:8px 0
+ margin:8px 0;
 }
 .drop{
  border:1px dashed var(--accent);
  padding:14px;
  margin:10px 0;
  text-align:center;
- color:var(--muted)
+ color:var(--muted);
 }
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
@@ -340,7 +411,7 @@ input[type=file]{
  padding:13px;
  background:var(--panel2);
  margin:10px 0;
- overflow-wrap:anywhere
+ overflow-wrap:anywhere;
 }
 .stat{
  display:inline-block;
@@ -348,7 +419,7 @@ input[type=file]{
  border:1px solid var(--border);
  padding:6px 9px;
  margin:3px;
- font-size:13px
+ font-size:13px;
 }
 .progress{height:7px;background:var(--border);overflow:hidden;margin:12px 0}
 .progress div{height:100%;width:0;background:var(--accent2)}
@@ -357,7 +428,7 @@ input[type=file]{
  padding:11px;
  background:var(--panel2);
  font-size:13px;
- color:var(--muted)
+ color:var(--muted);
 }
 .history-item{
  display:flex;
@@ -365,28 +436,56 @@ input[type=file]{
  gap:10px;
  align-items:center;
  border-bottom:1px solid var(--border);
- padding:12px 0
+ padding:12px 0;
 }
+
+/* FEEDBACK */
+.feedback-box{
+ margin-top:35px;
+ padding:20px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ text-align:right;
+}
+.feedback-box h3{
+ margin:0 0 5px;
+ font-size:18px;
+}
+.feedback-box p{
+ color:var(--muted);
+ font-size:13px;
+ margin:0 0 12px;
+}
+.feedback-box textarea{
+ min-height:100px;
+ resize:vertical;
+}
+#feedbackStatus{
+ color:var(--muted);
+ font-size:13px;
+ margin-top:7px;
+}
+
 footer{
  border-top:1px solid var(--border);
  padding-top:22px;
  text-align:center;
  color:var(--muted);
  font-size:13px;
- margin-top:38px
+ margin-top:38px;
 }
 .footer-links{
  display:flex;
  justify-content:center;
  gap:17px;
  flex-wrap:wrap;
- margin-bottom:12px
+ margin-bottom:12px;
 }
 footer button{
  background:none;
  border:0;
  color:var(--accent);
- text-decoration:underline
+ text-decoration:underline;
 }
 
 /* ACCESSIBILITY */
@@ -400,7 +499,7 @@ footer button{
  border:2px solid white;
  width:50px;
  height:50px;
- font-size:13px
+ font-size:13px;
 }
 #accessPanel{
  position:fixed;
@@ -412,7 +511,7 @@ footer button{
  color:var(--text);
  border:2px solid var(--accent);
  padding:16px;
- box-shadow:var(--shadow)
+ box-shadow:var(--shadow);
 }
 #accessPanel button{
  width:100%;
@@ -420,7 +519,7 @@ footer button{
  margin:4px 0;
  border:1px solid var(--border);
  background:var(--panel2);
- color:var(--text)
+ color:var(--text);
 }
 body.high-contrast{
  --bg:#000;
@@ -430,26 +529,30 @@ body.high-contrast{
  --muted:#fff;
  --border:#fff;
  --accent:#ffdf00;
- --accent2:#ffdf00
+ --accent2:#ffdf00;
 }
-body.underline-links a,body.underline-links button:not(.primary){text-decoration:underline}
+body.underline-links a,body.underline-links button:not(.primary){
+ text-decoration:underline;
+}
 
 @media(max-width:550px){
- #app{padding:14px 12px 35px 70px}
+ #app{padding:68px 12px 35px}
  .brand-name{font-size:25px}
+ .brand-symbol{width:38px;height:38px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .rail-btn{width:43px;height:43px}
- #sideControls{left:10px;gap:9px}
+ .rail-btn{width:36px;height:36px}
+ #sideControls{top:10px;left:10px;gap:5px}
  .splash-logo{width:110px;height:110px}
  .splash-name{font-size:53px}
  .splash-tag{font-size:17px}
  .rail-btn .rail-label{display:none}
+ .tool-list{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{
   scroll-behavior:auto!important;
   animation:none!important;
-  transition:none!important
+  transition:none!important;
  }
 }
 @media print{
@@ -461,7 +564,7 @@ body.underline-links a,body.underline-links button:not(.primary){text-decoration
 
 <body>
 
-<!-- SIDE CONTROLS -->
+<!-- TOP CONTROLS -->
 <nav id="sideControls" aria-label="בקרות האתר">
 
  <button class="rail-btn" id="langBtn" onclick="toggleLanguage()" aria-label="שינוי שפה">
@@ -524,14 +627,15 @@ body.underline-links a,body.underline-links button:not(.primary){text-decoration
    <path d="M17 58 Q13 25 50 15 Q87 25 83 58 Q80 87 50 88 Q20 87 17 58Z" fill="#533120"/>
    <path d="M23 40 Q50 22 77 40 M20 52 Q50 34 80 52" fill="none" stroke="#c18b57" stroke-width="4"/>
   </svg>
-  <div class="brand-name">Bon<span>Bon</span></div>
+  <div>
+   <div class="brand-name">Bon<span>Bon</span></div>
+   <small class="brand-subtitle">ארגז כלים דיגיטלי</small>
+  </div>
  </div>
 </header>
 
 <div id="home">
-
  <input class="search" id="search" placeholder="חיפוש כלי..." aria-label="חיפוש כלי" oninput="renderSearch()">
-
  <div id="searchResults" class="hidden"></div>
 
  <div id="homeContent">
@@ -547,6 +651,14 @@ body.underline-links a,body.underline-links button:not(.primary){text-decoration
 </div>
 
 <section id="page" class="hidden"></section>
+
+<section class="feedback-box">
+ <h3>הצעות ייעול לאתר</h3>
+ <p>יש לך רעיון לשיפור, תלונה או דיווח על תקלה? אפשר לכתוב כאן ולשמור את הפנייה.</p>
+ <textarea id="feedbackText" class="field" rows="4" placeholder="כתוב כאן את ההצעה או הדיווח שלך..."></textarea>
+ <button class="primary" onclick="saveFeedback()">שמור פנייה</button>
+ <div id="feedbackStatus" aria-live="polite"></div>
+</section>
 
 <footer>
  <nav class="footer-links" aria-label="קישורים משפטיים">
@@ -581,38 +693,38 @@ let favorites=JSON.parse(localStorage.bbFavs||"[]");
 let fontScale=1;
 
 const cats=[
- {id:"images",icon:"▧",he:"תמונות",en:"Images",desc:"כיווץ, המרה ועריכה"},
- {id:"video",icon:"▣",he:"סרטונים",en:"Video",desc:"כלי וידאו"},
- {id:"pdf",icon:"▤",he:"PDF ומסמכים",en:"PDF & Documents",desc:"ניהול מסמכים"},
+ {id:"images",icon:"▧",he:"תמונות",en:"Images",desc:"כיווץ, המרה ושינוי גודל"},
+ {id:"video",icon:"▣",he:"סרטונים",en:"Video",desc:"כלים לעבודה עם סרטונים"},
+ {id:"pdf",icon:"▤",he:"PDF ומסמכים",en:"PDF & Documents",desc:"ניהול והמרת מסמכים"},
  {id:"zip",icon:"▦",he:"ZIP וקבצים",en:"ZIP & Files",desc:"אריזה וניהול קבצים"},
- {id:"audio",icon:"♫",he:"אודיו",en:"Audio",desc:"עריכת שמע"},
- {id:"qr",icon:"▦",he:"קישורים ו־QR",en:"Links & QR",desc:"כלים שימושיים"},
+ {id:"audio",icon:"♫",he:"אודיו",en:"Audio",desc:"כלים לעריכת שמע"},
+ {id:"qr",icon:"▦",he:"קישורים ו־QR",en:"Links & QR",desc:"כלים לקישורים וקודים"},
  {id:"text",icon:"T",he:"טקסט וכתיבה",en:"Text & Writing",desc:"עבודה עם טקסט"},
- {id:"utils",icon:"⌗",he:"כלי עזר",en:"Utilities",desc:"מחשבונים וכלים"}
+ {id:"utils",icon:"⌗",he:"כלי עזר",en:"Utilities",desc:"מחשבונים וכלים שימושיים"}
 ];
 
 const tools=[
- {id:"imgcompress",cat:"images",icon:"01",he:"כיווץ תמונות",en:"Compress images",desc:"הקטנת משקל תמונה",active:true},
- {id:"imgconvert",cat:"images",icon:"02",he:"המרת תמונות",en:"Image converter",desc:"המרה ל-JPG, PNG או WEBP",active:true},
- {id:"imgresize",cat:"images",icon:"03",he:"שינוי גודל תמונה",en:"Resize image",desc:"שינוי רוחב וגובה",active:true},
- {id:"imgpdf",cat:"images",icon:"04",he:"תמונות ל-PDF",en:"Images to PDF",desc:"יצירת מסמך מתמונות",active:false},
- {id:"videohtml",cat:"video",icon:"05",he:"סרטון לקובץ HTML יחיד",en:"Video to HTML",desc:"הטמעת הסרטון בקובץ יחיד",active:true},
- {id:"videocompress",cat:"video",icon:"06",he:"כיווץ סרטונים",en:"Compress video",desc:"דורש בדיקת תאימות",active:false},
- {id:"videocut",cat:"video",icon:"07",he:"חיתוך סרטון",en:"Trim video",desc:"עריכת קטעים",active:false},
- {id:"videoaudio",cat:"video",icon:"08",he:"חילוץ אודיו מסרטון",en:"Extract audio",desc:"שמירת פס הקול",active:false},
- {id:"pdfmerge",cat:"pdf",icon:"09",he:"איחוד קובצי PDF",en:"Merge PDFs",desc:"חיבור מסמכים",active:false},
- {id:"pdfsplit",cat:"pdf",icon:"10",he:"פיצול PDF",en:"Split PDF",desc:"חלוקה לעמודים",active:false},
- {id:"pdfimages",cat:"pdf",icon:"11",he:"PDF לתמונות",en:"PDF to images",desc:"ייצוא עמודים כתמונות",active:false},
- {id:"zipcreate",cat:"zip",icon:"12",he:"יצירת קובץ ZIP",en:"Create ZIP",desc:"אריזת קבצים לקובץ אחד",active:true},
- {id:"zipextract",cat:"zip",icon:"13",he:"פתיחת ZIP",en:"Extract ZIP",desc:"חילוץ קבצים",active:false},
- {id:"rename",cat:"zip",icon:"14",he:"שינוי שמות קבצים",en:"Batch rename",desc:"שינוי שמות לקבוצה",active:false},
- {id:"audiotrim",cat:"audio",icon:"15",he:"חיתוך אודיו",en:"Trim audio",desc:"עריכת קובץ שמע",active:false},
- {id:"qrgen",cat:"qr",icon:"16",he:"יצירת QR",en:"QR generator",desc:"יצירת קוד לסריקה",active:false},
- {id:"textcount",cat:"text",icon:"17",he:"ספירת מילים ותווים",en:"Word & character count",desc:"ניתוח טקסט",active:true},
- {id:"textcompare",cat:"text",icon:"18",he:"השוואת טקסטים",en:"Compare texts",desc:"בדיקת הבדלים",active:true},
- {id:"textcase",cat:"text",icon:"19",he:"שינוי אותיות",en:"Change text case",desc:"אותיות גדולות וקטנות",active:true},
- {id:"percent",cat:"utils",icon:"20",he:"מחשבון אחוזים",en:"Percentage calculator",desc:"חישוב אחוז מתוך מספר",active:true},
- {id:"random",cat:"utils",icon:"21",he:"מחולל מספרים אקראיים",en:"Random number",desc:"בחירת מספר בטווח",active:true}
+ {id:"imgcompress",cat:"images",icon:"01",he:"כיווץ תמונות",en:"Compress images",desc:"מקטין את משקל התמונה כדי לחסוך מקום, עם אפשרות לבחור את רמת האיכות.",active:true},
+ {id:"imgconvert",cat:"images",icon:"02",he:"המרת תמונות",en:"Image converter",desc:"ממיר תמונות בין הפורמטים JPG, PNG ו-WEBP.",active:true},
+ {id:"imgresize",cat:"images",icon:"03",he:"שינוי גודל תמונה",en:"Resize image",desc:"משנה את רוחב וגובה התמונה לפי מידות בפיקסלים.",active:true},
+ {id:"imgpdf",cat:"images",icon:"04",he:"תמונות ל-PDF",en:"Images to PDF",desc:"כלי ליצירת מסמך PDF מתמונות — עדיין לא זמין.",active:false},
+ {id:"videohtml",cat:"video",icon:"05",he:"סרטון לקובץ HTML יחיד",en:"Video to HTML",desc:"מכניס את הסרטון לתוך קובץ HTML עצמאי שאפשר לשמור ולפתוח.",active:true},
+ {id:"videocompress",cat:"video",icon:"06",he:"כיווץ סרטונים",en:"Compress video",desc:"הקטנת נפח סרטונים — בפיתוח ובבדיקת תאימות.",active:false},
+ {id:"videocut",cat:"video",icon:"07",he:"חיתוך סרטון",en:"Trim video",desc:"חיתוך קטעים מתוך סרטון — בפיתוח.",active:false},
+ {id:"videoaudio",cat:"video",icon:"08",he:"חילוץ אודיו מסרטון",en:"Extract audio",desc:"שמירת פס הקול מתוך סרטון — בפיתוח.",active:false},
+ {id:"pdfmerge",cat:"pdf",icon:"09",he:"איחוד קובצי PDF",en:"Merge PDFs",desc:"חיבור כמה מסמכי PDF למסמך אחד — בפיתוח.",active:false},
+ {id:"pdfsplit",cat:"pdf",icon:"10",he:"פיצול PDF",en:"Split PDF",desc:"חלוקת מסמך PDF לעמודים או לחלקים — בפיתוח.",active:false},
+ {id:"pdfimages",cat:"pdf",icon:"11",he:"PDF לתמונות",en:"PDF to images",desc:"המרת עמודי PDF לקובצי תמונה — בפיתוח.",active:false},
+ {id:"zipcreate",cat:"zip",icon:"12",he:"יצירת קובץ ZIP",en:"Create ZIP",desc:"אורז כמה קבצים לארכיון ZIP אחד להורדה.",active:true},
+ {id:"zipextract",cat:"zip",icon:"13",he:"פתיחת ZIP",en:"Extract ZIP",desc:"חילוץ הקבצים מתוך ארכיון ZIP — בפיתוח.",active:false},
+ {id:"rename",cat:"zip",icon:"14",he:"שינוי שמות קבצים",en:"Batch rename",desc:"שינוי שמות של כמה קבצים יחד — בפיתוח.",active:false},
+ {id:"audiotrim",cat:"audio",icon:"15",he:"חיתוך אודיו",en:"Trim audio",desc:"חיתוך קטעים מקובץ שמע — בפיתוח.",active:false},
+ {id:"qrgen",cat:"qr",icon:"16",he:"יצירת QR",en:"QR generator",desc:"יצירת קוד QR לסריקה — בפיתוח.",active:false},
+ {id:"textcount",cat:"text",icon:"17",he:"ספירת מילים ותווים",en:"Word & character count",desc:"סופר מילים, תווים ותווים ללא רווחים בטקסט.",active:true},
+ {id:"textcompare",cat:"text",icon:"18",he:"השוואת טקסטים",en:"Compare texts",desc:"בודק אם שני קטעי טקסט זהים ומציג את אורכם.",active:true},
+ {id:"textcase",cat:"text",icon:"19",he:"שינוי אותיות",en:"Change text case",desc:"ממיר אותיות באנגלית לגדולות או לקטנות.",active:true},
+ {id:"percent",cat:"utils",icon:"20",he:"מחשבון אחוזים",en:"Percentage calculator",desc:"מחשב כמה הם אחוזים מסוימים מתוך מספר.",active:true},
+ {id:"random",cat:"utils",icon:"21",he:"מחולל מספרים אקראיים",en:"Random number",desc:"מגריל מספר שלם בטווח שתבחר.",active:true}
 ];
 
 const translations={
@@ -641,14 +753,14 @@ $("splash").addEventListener("touchend",e=>{
  if(touchStartY-endY>65)enterApp();
 },{passive:true});
 
-/* Theme */
+/* THEME */
 function toggleTheme(){
  document.body.classList.toggle("dark");
  localStorage.bbTheme=document.body.classList.contains("dark")?"dark":"light";
 }
 if(localStorage.bbTheme==="dark")document.body.classList.add("dark");
 
-/* Language */
+/* LANGUAGE */
 function toggleLanguage(){
  lang=lang==="he"?"en":"he";
  localStorage.bbLang=lang;
@@ -660,6 +772,21 @@ function toggleLanguage(){
 $("langBtn").textContent=lang==="he"?"EN":"עברית";
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="he"?"rtl":"ltr";
+
+/* TOOL CARDS */
+function toolCard(id){
+ let x=tools.find(z=>z.id===id);
+ if(!x)return "";
+ let isFav=favorites.includes(x.id);
+ return `
+ <div class="tool">
+  <button class="favorite-star" onclick="toggleFav('${x.id}')" aria-label="${isFav?"הסר ממועדפים":"הוסף למועדפים"}" title="${isFav?"הסר ממועדפים":"הוסף למועדפים"}">${isFav?"★":"☆"}</button>
+  <strong>${x.icon} · ${name(x)}</strong>
+  <small>${x.desc}</small>
+  <span class="tool-status ${x.active?"active":""}">${x.active?"זמין לשימוש":"בפיתוח"}</span>
+  <button class="primary tool-open" onclick="openTool('${x.id}')">${x.active?tr("run"):tr("soon")}</button>
+ </div>`;
+}
 
 /* HOME */
 function renderHome(){
@@ -677,14 +804,7 @@ function renderHome(){
  $("page").classList.add("hidden");
  $("searchResults").classList.add("hidden");
  $("homeContent").classList.remove("hidden");
-}
-
-function toolCard(id){
- let x=tools.find(z=>z.id===id);
- if(!x)return "";
- return `<button class="tool" onclick="openTool('${x.id}')">
- <strong>${x.icon} · ${name(x)}</strong><small>${x.desc}</small>
- </button>`;
+ $("search").value="";
 }
 
 function openCategory(id){
@@ -694,16 +814,10 @@ function openCategory(id){
  $("page").classList.remove("hidden");
  $("page").innerHTML=`
  <button class="back" onclick="renderHome()">← ${tr("back")}</button>
- <h2>${name(c)}</h2><p class="muted">${c.desc}</p>
+ <h2>${name(c)}</h2>
+ <p class="muted">${c.desc}</p>
  <div class="tool-list">
- ${tools.filter(x=>x.cat===id).map(x=>`
- <div class="tool">
- <div class="row">
- <div><strong>${x.icon} · ${name(x)}</strong><small>${x.desc}</small></div>
- <button class="iconbtn" aria-label="שינוי מועדפים" onclick="toggleFav('${x.id}')">${favorites.includes(x.id)?"★":"☆"}</button>
- </div>
- <button class="primary" onclick="openTool('${x.id}')">${x.active?tr("run"):tr("soon")}</button>
- </div>`).join("")}
+ ${tools.filter(x=>x.cat===id).map(x=>toolCard(x.id)).join("")}
  </div>`;
 }
 
@@ -720,35 +834,37 @@ function renderSearch(){
  $("searchResults").innerHTML=`
  <h2>תוצאות חיפוש</h2>
  <div class="tool-list">
- ${found.length?found.map(x=>`
- <div class="tool"><strong>${x.icon} · ${name(x)}</strong>
- <small>${x.desc}</small>
- <button class="primary" onclick="openTool('${x.id}')">${x.active?tr("run"):tr("soon")}</button>
- </div>`).join(""):"לא נמצאו תוצאות."}
+ ${found.length?found.map(x=>toolCard(x.id)).join(""):"לא נמצאו תוצאות."}
  </div>`;
 }
 
 function toggleFav(id){
  favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
  localStorage.bbFavs=JSON.stringify(favorites);
- if(currentCategory)openCategory(currentCategory);else renderHome();
+
+ if(!$("page").classList.contains("hidden")&&currentCategory){
+  openCategory(currentCategory);
+ }else if(!$("page").classList.contains("hidden")&&$("page").innerHTML.includes("כלים מועדפים")){
+  showPage("favorites");
+ }else if(!$("searchResults").classList.contains("hidden")){
+  renderSearch();
+ }else{
+  renderHome();
+ }
 }
 
+/* PAGES */
 function showPage(which){
  $("home").classList.add("hidden");
  $("page").classList.remove("hidden");
 
  if(which==="favorites"){
+ currentCategory="";
  $("page").innerHTML=`
  <button class="back" onclick="renderHome()">← ${tr("back")}</button>
  <h2>כלים מועדפים</h2>
  <div class="tool-list">
- ${favorites.map(id=>{
- let x=tools.find(t=>t.id===id);if(!x)return "";
- return `<div class="tool"><strong>${name(x)}</strong>
- <button class="primary" onclick="openTool('${id}')">פתח</button>
- <button class="danger" onclick="toggleFav('${id}')">הסר</button></div>`;
- }).join("")||"אין עדיין כלים מועדפים."}
+ ${favorites.map(id=>toolCard(id)).join("")||"אין עדיין כלים מועדפים."}
  </div>`;
  }
  if(which==="history")renderHistory();
@@ -769,6 +885,8 @@ function legalPage(type){
  <p>עם זאת, בעת טעינת האתר שרת האחסון עשוי לקבל מידע טכני הנדרש להצגת האתר, בהתאם לספק האחסון ולהגדרותיו.</p>
  <h3>אחסון מקומי</h3>
  <p>האתר שומר בדפדפן העדפות שימוש, כגון ערכת צבעים, שפה, מועדפים והיסטוריית פעולות, באמצעות localStorage. מידע זה נשמר במכשיר ואינו נמחק בהכרח עם סגירת הדפדפן.</p>
+ <h3>הצעות ייעול</h3>
+ <p>נכון לעכשיו, הצעות הייעול נשמרות באחסון המקומי של הדפדפן ואינן נשלחות למפעילי האתר.</p>
  <h3>צדדים שלישיים</h3>
  <p>יש לעדכן סעיף זה אם יתווספו בעתיד שירותי מדידה, פרסום, ניתוח שימוש או שירותים חיצוניים.</p>
  <h3>יצירת קשר</h3>
@@ -810,8 +928,33 @@ function legalPage(type){
  <article class="panel">${content}</article>`;
 }
 
+/* FEEDBACK */
+function saveFeedback(){
+ let field=$("feedbackText");
+ let message=field.value.trim();
+ if(!message){
+  $("feedbackStatus").textContent="צריך לכתוב הודעה לפני השמירה.";
+  return;
+ }
+ let items=[];
+ try{items=JSON.parse(localStorage.bbFeedback||"[]")}catch(e){items=[]}
+ items.unshift({
+  message:message,
+  date:new Date().toLocaleString()
+ });
+ localStorage.bbFeedback=JSON.stringify(items);
+ field.value="";
+ $("feedbackStatus").textContent="הפנייה נשמרה במכשיר הזה. היא עדיין לא נשלחה למפעילי האתר.";
+}
+
+/* HISTORY */
 function saveHistory(title,detail){
- historyData.unshift({id:Date.now()+Math.random(),title,detail,date:new Date().toLocaleString()});
+ historyData.unshift({
+  id:Date.now()+Math.random(),
+  title,
+  detail,
+  date:new Date().toLocaleString()
+ });
  historyData=historyData.slice(0,60);
  localStorage.bbHistory=JSON.stringify(historyData);
 }
@@ -823,6 +966,7 @@ function escapeHTML(s){
 }
 
 function renderHistory(){
+ currentCategory="";
  $("page").innerHTML=`
  <button class="back" onclick="renderHome()">← ${tr("back")}</button>
  <h2>היסטוריית פעולות</h2>
@@ -843,10 +987,13 @@ function deleteHistory(id){
 }
 function clearHistory(){
  if(confirm("למחוק את כל ההיסטוריה?")){
- historyData=[];localStorage.bbHistory="[]";renderHistory();
+ historyData=[];
+ localStorage.bbHistory="[]";
+ renderHistory();
  }
 }
 
+/* OPEN TOOL */
 function openTool(id){
  let x=tools.find(z=>z.id===id);
  $("home").classList.add("hidden");
@@ -856,7 +1003,11 @@ function openTool(id){
  if(!x.active){
  $("page").innerHTML=`
  <button class="back" onclick="openCategory('${x.cat}')">← חזרה</button>
- <div class="panel"><h2>${name(x)}</h2><p>הכלי עדיין בפיתוח.</p></div>`;
+ <div class="panel">
+  <h2>${name(x)}</h2>
+  <p>${x.desc}</p>
+  <span class="tool-status">בפיתוח</span>
+ </div>`;
  return;
  }
 
@@ -892,9 +1043,14 @@ function openTool(id){
 
  $("page").innerHTML=`
  <button class="back" onclick="openCategory('${x.cat}')">← חזרה</button>
- <div class="panel"><h2>${name(x)}</h2><p class="muted">${x.desc}</p>${content}</div>`;
+ <div class="panel">
+  <h2>${name(x)}</h2>
+  <p class="muted">${x.desc}</p>
+  ${content}
+ </div>`;
 }
 
+/* IMAGE TOOLS */
 function imageTool(id){
  let extra="";
  if(id==="imgcompress")extra=`
@@ -925,7 +1081,8 @@ function imageTool(id){
 async function processImages(id){
  let files=[...$("files").files];
  if(!files.length)return alert("בחר תמונות קודם.");
- let out=$("output");out.innerHTML="";
+ let out=$("output");
+ out.innerHTML="";
  let q=Number($("quality")?.value||82)/100;
 
  for(let file of files){
@@ -933,20 +1090,25 @@ async function processImages(id){
  let bitmap=await createImageBitmap(file);
  let canvas=document.createElement("canvas");
  let w=bitmap.width,h=bitmap.height;
+
  if(id==="imgresize"){
- w=Number($("imgW").value)||w;
- h=Number($("imgH").value)||h;
+  w=Number($("imgW").value)||w;
+  h=Number($("imgH").value)||h;
  }
  if(w<=0||h<=0)throw Error("מידות לא תקינות");
+
  let scale=Math.min(1,5000/Math.max(w,h));
- w=Math.round(w*scale);h=Math.round(h*scale);
- canvas.width=w;canvas.height=h;
+ w=Math.round(w*scale);
+ h=Math.round(h*scale);
+ canvas.width=w;
+ canvas.height=h;
  canvas.getContext("2d").drawImage(bitmap,0,0,w,h);
  bitmap.close();
 
  let type=id==="imgconvert"?$("imgFormat").value:"image/jpeg";
  let blob=await new Promise(resolve=>canvas.toBlob(resolve,type,q));
  if(!blob)throw Error("לא ניתן ליצור קובץ");
+
  let url=URL.createObjectURL(blob);
  let ext=type==="image/png"?".png":type==="image/webp"?".webp":".jpg";
  let a=document.createElement("a");
@@ -956,12 +1118,14 @@ async function processImages(id){
  a.className="primary";
  a.style.display="inline-block";
  out.append(a);
+
  let saved=Math.max(0,100-blob.size/file.size*100);
  out.insertAdjacentHTML("beforeend",`
  <div class="result"><b>${escapeHTML(file.name)}</b><br>
  <span class="stat">מקורי: ${formatSize(file.size)}</span>
  <span class="stat">חדש: ${formatSize(blob.size)}</span>
  <span class="stat">חיסכון: ${saved.toFixed(1)}%</span></div>`);
+
  saveHistory("עיבוד תמונה",file.name+" · "+formatSize(file.size)+" → "+formatSize(blob.size));
  }catch(e){
  out.insertAdjacentHTML("beforeend",`<p class="muted">שגיאה: ${escapeHTML(e.message)}</p>`);
@@ -969,6 +1133,7 @@ async function processImages(id){
  }
 }
 
+/* VIDEO TO HTML */
 function videoTool(){
  return `
  <div class="notice">הסרטון יוטמע בתוך קובץ HTML יחיד. הקובץ שייווצר עשוי להיות גדול משמעותית מהסרטון המקורי. קבצים גדולים עלולים להיכשל עקב מגבלות זיכרון הדפדפן.</div>
@@ -983,46 +1148,64 @@ async function makeVideoHTML(){
  if(!f)return alert("בחר סרטון.");
  if(f.size>5*1024**3)return alert("הקובץ גדול מיעד 5GB.");
  if(!f.type.startsWith("video/"))return alert("בחר קובץ וידאו.");
- let status=$("videoStatus"),bar=$("videoProgress");
+
+ let status=$("videoStatus");
+ let bar=$("videoProgress");
  status.textContent="מתחיל לקרוא את הסרטון...";
+
  try{
  const reader=f.stream().getReader();
  let chunks=[],carry=new Uint8Array(0),done=0;
+
  const b64=bytes=>{
- let s="";
- for(let i=0;i<bytes.length;i+=0x8000)
- s+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
- return btoa(s);
+  let s="";
+  for(let i=0;i<bytes.length;i+=0x8000)
+   s+=String.fromCharCode(...bytes.subarray(i,Math.min(i+0x8000,bytes.length)));
+  return btoa(s);
  };
+
  while(true){
- const r=await reader.read();
- if(r.done)break;
- let data=new Uint8Array(carry.length+r.value.length);
- data.set(carry);data.set(r.value,carry.length);
- let usable=data.length-data.length%3;
- if(usable)chunks.push(b64(data.subarray(0,usable)));
- carry=data.slice(usable);done+=r.value.length;
- let pct=done/f.size*100;
- bar.style.width=pct+"%";
- status.textContent="מעבד: "+pct.toFixed(1)+"% · "+formatSize(done);
+  const r=await reader.read();
+  if(r.done)break;
+
+  let data=new Uint8Array(carry.length+r.value.length);
+  data.set(carry);
+  data.set(r.value,carry.length);
+
+  let usable=data.length-data.length%3;
+  if(usable)chunks.push(b64(data.subarray(0,usable)));
+
+  carry=data.slice(usable);
+  done+=r.value.length;
+
+  let pct=done/f.size*100;
+  bar.style.width=pct+"%";
+  status.textContent="מעבד: "+pct.toFixed(1)+"% · "+formatSize(done);
  }
+
  if(carry.length)chunks.push(b64(carry));
+
  const mime=f.type||"video/mp4";
  const html='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+escapeHTML(f.name)+'</title><style>body{margin:0;background:#111;color:white;font-family:Arial;text-align:center;padding:20px}video{width:100%;max-height:85vh}</style></head><body><h3>'+escapeHTML(f.name)+'</h3><video controls playsinline preload="metadata" src="data:'+mime+';base64,'+chunks.join("")+'"></video></body></html>';
+
  const blob=new Blob([html],{type:"text/html"});
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
- a.href=url;a.download=f.name.replace(/\.[^.]+$/,"")+".html";
+ a.href=url;
+ a.download=f.name.replace(/\.[^.]+$/,"")+".html";
  a.textContent="הורד HTML ("+formatSize(blob.size)+")";
  a.className="primary";
+
  status.textContent="הקובץ מוכן: ";
  status.append(a);
  saveHistory("יצירת HTML מסרטון",f.name);
+
  }catch(e){
  status.textContent="העיבוד נכשל: "+e.message;
  }
 }
 
+/* ZIP */
 function zipTool(){
  return `
  <div class="notice">הקבצים נארזים בארכיון ZIP ללא דחיסה נוספת.</div>
@@ -1033,8 +1216,8 @@ function zipTool(){
 function crc32(data){
  let c=~0;
  for(let b of data){
- c^=b;
- for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);
+  c^=b;
+  for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);
  }
  return (~c)>>>0;
 }
@@ -1045,101 +1228,142 @@ async function createZip(){
  let files=[...$("zipFiles").files];
  if(!files.length)return alert("בחר קבצים.");
  if(files.length>65535)return alert("מספר הקבצים גדול מדי.");
+
  let local=[],central=[],offset=0;
+
  try{
  for(let f of files){
- if(f.size>0xffffffff)throw Error("קובץ גדול מדי לפורמט ZIP זה.");
- let data=new Uint8Array(await f.arrayBuffer());
- let nameBytes=new TextEncoder().encode(f.name);
- if(nameBytes.length>65535)throw Error("שם קובץ ארוך מדי.");
- let crc=crc32(data);
- let lh=new Uint8Array([
- ...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),
- ...u16(0),...u16(0),...u32(crc),...u32(data.length),
- ...u32(data.length),...u16(nameBytes.length),...u16(0),...nameBytes
- ]);
- local.push(lh,data);
- let ch=new Uint8Array([
- ...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),
- ...u16(0),...u16(0),...u16(0),...u32(crc),
- ...u32(data.length),...u32(data.length),...u16(nameBytes.length),
- ...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nameBytes
- ]);
- central.push(ch);
- offset+=lh.length+data.length;
- if(offset>0xffffffff)throw Error("הארכיון גדול מדי.");
+  if(f.size>0xffffffff)throw Error("קובץ גדול מדי לפורמט ZIP זה.");
+
+  let data=new Uint8Array(await f.arrayBuffer());
+  let nameBytes=new TextEncoder().encode(f.name);
+  if(nameBytes.length>65535)throw Error("שם קובץ ארוך מדי.");
+
+  let crc=crc32(data);
+
+  let lh=new Uint8Array([
+   ...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),
+   ...u16(0),...u16(0),...u32(crc),...u32(data.length),
+   ...u32(data.length),...u16(nameBytes.length),...u16(0),...nameBytes
+  ]);
+
+  local.push(lh,data);
+
+  let ch=new Uint8Array([
+   ...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),
+   ...u16(0),...u16(0),...u16(0),...u32(crc),
+   ...u32(data.length),...u32(data.length),...u16(nameBytes.length),
+   ...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nameBytes
+  ]);
+
+  central.push(ch);
+  offset+=lh.length+data.length;
+  if(offset>0xffffffff)throw Error("הארכיון גדול מדי.");
  }
+
  let centralSize=central.reduce((s,x)=>s+x.length,0);
+
  let end=new Uint8Array([
- ...u32(0x06054b50),...u16(0),...u16(0),
- ...u16(files.length),...u16(files.length),
- ...u32(centralSize),...u32(offset),...u16(0)
+  ...u32(0x06054b50),...u16(0),...u16(0),
+  ...u16(files.length),...u16(files.length),
+  ...u32(centralSize),...u32(offset),...u16(0)
  ]);
+
  let blob=new Blob([...local,...central,end],{type:"application/zip"});
  let url=URL.createObjectURL(blob);
  let a=document.createElement("a");
- a.href=url;a.download="BonBon-files.zip";
+ a.href=url;
+ a.download="BonBon-files.zip";
  a.textContent="הורד ZIP ("+formatSize(blob.size)+")";
  a.className="primary";
+
  $("output").replaceChildren(a);
  saveHistory("יצירת ZIP",files.length+" קבצים · "+formatSize(blob.size));
- }catch(e){$("output").textContent="לא ניתן ליצור ZIP: "+e.message}
+
+ }catch(e){
+ $("output").textContent="לא ניתן ליצור ZIP: "+e.message;
+ }
 }
 
+/* TEXT TOOLS */
 function countText(){
  let s=$("textInput").value;
  let words=s.trim()?s.trim().split(/\s+/).length:0;
+
  $("output").innerHTML=`
  <div class="result">
  <span class="stat">מילים: ${words}</span>
  <span class="stat">תווים: ${s.length}</span>
  <span class="stat">ללא רווחים: ${s.replace(/\s/g,"").length}</span>
  </div>`;
+
  saveHistory("ספירת טקסט",words+" מילים");
 }
+
 function compareText(){
  let a=$("textA").value,b=$("textB").value;
  let same=a===b;
+
  $("output").innerHTML=`
  <div class="result">${same?"הטקסטים זהים לחלוטין.":"הטקסטים שונים."}
  <br>טקסט ראשון: ${a.length} תווים
  <br>טקסט שני: ${b.length} תווים</div>`;
+
  saveHistory("השוואת טקסטים",same?"זהים":"שונים");
 }
+
 function changeCase(type){
  let s=$("textInput").value;
  let result=type==="upper"?s.toUpperCase():s.toLowerCase();
+
  $("output").innerHTML=`
  <textarea id="caseResult" class="field" rows="6" readonly></textarea>
  <button class="secondary" onclick="copyOutput()">העתק תוצאה</button>`;
+
  $("caseResult").value=result;
  saveHistory("שינוי אותיות","המרת טקסט");
 }
+
 function copyOutput(){
  let x=$("caseResult");
  if(x){
- x.select();
- if(navigator.clipboard&&window.isSecureContext){
- navigator.clipboard.writeText(x.value);
- }else document.execCommand("copy");
+  x.select();
+  if(navigator.clipboard&&window.isSecureContext){
+   navigator.clipboard.writeText(x.value);
+  }else{
+   document.execCommand("copy");
+  }
  }
 }
+
+/* CALCULATORS */
 function calcPercent(){
- let p=Number($("percentValue").value),n=Number($("percentBase").value);
+ let p=Number($("percentValue").value);
+ let n=Number($("percentBase").value);
+
  if($("percentValue").value===""||$("percentBase").value===""){
- $("output").textContent="יש להזין שני מספרים.";
- return;
+  $("output").textContent="יש להזין שני מספרים.";
+  return;
  }
- $("output").textContent=Number.isFinite(p*n)?`${p}% מתוך ${n} = ${(p*n/100).toLocaleString()}`:"הזן מספרים תקינים.";
+
+ $("output").textContent=Number.isFinite(p*n)?
+ `${p}% מתוך ${n} = ${(p*n/100).toLocaleString()}`:
+ "הזן מספרים תקינים.";
 }
+
 function randomNumber(){
- let a=Number($("randMin").value),b=Number($("randMax").value);
+ let a=Number($("randMin").value);
+ let b=Number($("randMax").value);
+
  if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||b<a)
- return alert("בדוק את הטווח.");
+  return alert("בדוק את הטווח.");
+
  let n=Math.floor(Math.random()*(b-a+1))+a;
+
  $("output").innerHTML=`<div class="result"><h2>${n}</h2></div>`;
  saveHistory("הגרלת מספר","תוצאה: "+n);
 }
+
 function formatSize(n){
  if(n<1024)return n+" B";
  if(n<1024**2)return(n/1024).toFixed(1)+" KB";
@@ -1149,24 +1373,35 @@ function formatSize(n){
 
 /* ACCESSIBILITY */
 function toggleAccess(){
- let p=$("accessPanel"),b=$("accessButton");
+ let p=$("accessPanel");
+ let b=$("accessButton");
  p.classList.toggle("hidden");
  b.setAttribute("aria-expanded",String(!p.classList.contains("hidden")));
 }
+
 function changeFont(direction){
  fontScale=Math.max(.85,Math.min(1.4,fontScale+direction*.1));
  document.documentElement.style.setProperty("--font-scale",fontScale);
 }
-function toggleContrast(){document.body.classList.toggle("high-contrast")}
-function toggleUnderline(){document.body.classList.toggle("underline-links")}
-function toggleMotion(){document.body.classList.toggle("reduce-motion")}
+
+function toggleContrast(){
+ document.body.classList.toggle("high-contrast");
+}
+function toggleUnderline(){
+ document.body.classList.toggle("underline-links");
+}
+function toggleMotion(){
+ document.body.classList.toggle("reduce-motion");
+}
 function resetAccess(){
  fontScale=1;
  document.documentElement.style.setProperty("--font-scale",1);
  document.body.classList.remove("high-contrast","underline-links","reduce-motion");
 }
+
 document.addEventListener("keydown",e=>{
- if(e.key==="Escape"&&!$("accessPanel").classList.contains("hidden"))toggleAccess();
+ if(e.key==="Escape"&&!$("accessPanel").classList.contains("hidden"))
+  toggleAccess();
 });
 </script>
 </body>
