@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f2ec">
-<meta name="description" content="BonBon – כלי עבודה חכמים לקבצים, תמונות, סרטונים ומסמכים.">
-<title>BonBon – כלים דיגיטליים</title>
+<meta name="description" content="BonBon – ארגז כלים דיגיטלי.">
+<title>BonBon – ארגז כלים דיגיטלי</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f5f2ec'/%3E%3Cpath d='M14 36 Q12 17 32 12 Q52 17 50 36 Q48 53 32 54 Q16 53 14 36Z' fill='%23533120'/%3E%3Cpath d='M19 27 Q32 18 45 27 M18 35 Q32 26 46 35' fill='none' stroke='%23c18b57' stroke-width='3'/%3E%3C/svg%3E">
 
 <style>
@@ -20,7 +20,7 @@
  --accent2:#bd895d;
  --border:#d9d0c4;
  --danger:#a83b35;
- --shadow:0 3px 12px rgba(45,32,22,.06);
+ --shadow:0 8px 28px rgba(45,32,22,.08);
  --font-scale:1;
 }
 body.dark{
@@ -38,11 +38,13 @@ body.dark{
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;background:var(--bg);color:var(--text);
+ margin:0;
+ background:var(--bg);
+ color:var(--text);
  font-family:Arial,"Segoe UI",sans-serif;
  font-size:calc(16px * var(--font-scale));
  line-height:1.55;
- transition:background .15s,color .15s;
+ transition:background .2s,color .2s;
 }
 body.reduce-motion *,body.reduce-motion *::before,
 body.reduce-motion *::after{
@@ -62,169 +64,396 @@ a{color:var(--accent)}
 .hidden{display:none!important}
 button:disabled{opacity:.5;cursor:not-allowed}
 
-/* Logo */
+/* LOGO */
 .brand-logo{display:flex;align-items:center;gap:10px}
 .brand-symbol{width:43px;height:43px;flex-shrink:0}
 .brand-name{font-size:29px;font-weight:900;letter-spacing:-1.5px}
 .brand-name span{color:var(--accent)}
+
+/* SPLASH */
 #splash{
- min-height:100vh;min-height:100dvh;
- display:flex;align-items:center;justify-content:center;
- background:#f5f2ec;color:#30241d;text-align:center;padding:25px
+ position:fixed;
+ inset:0;
+ z-index:500;
+ min-height:100vh;
+ min-height:100dvh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ background:#f5f2ec;
+ color:#30241d;
+ text-align:center;
+ padding:25px;
+ touch-action:pan-y;
 }
-.splash-inner{max-width:420px;width:100%}
-.splash-logo{width:100px;height:100px;margin:0 auto 20px}
-.splash-name{font-size:53px;font-weight:900;letter-spacing:-3px}
+body.dark #splash{
+ background:#211c18;
+ color:#f4eee6;
+}
+.splash-inner{
+ max-width:440px;
+ width:100%;
+ transform:translateY(-12px);
+}
+.splash-logo{
+ width:125px;
+ height:125px;
+ margin:0 auto 17px;
+ display:block;
+}
+.splash-name{
+ font-size:59px;
+ font-weight:900;
+ letter-spacing:-3px;
+ line-height:1.15;
+}
 .splash-name span{color:#a96839}
-.splash-tag{color:#75675a;margin:8px 0 30px}
-.enter{
- background:#49372b;color:white;border:1px solid #49372b;
- padding:13px 27px;font-weight:700
+body.dark .splash-name span{color:#d09a6c}
+.splash-tag{
+ color:#75675a;
+ font-size:18px;
+ font-weight:600;
+ margin:12px 0 0;
+}
+body.dark .splash-tag{color:#c0b3a5}
+
+/* SWIPE ARROW */
+.swipe-hint{
+ position:absolute;
+ bottom:27px;
+ left:50%;
+ transform:translateX(-50%);
+ width:50px;
+ height:50px;
+ border:1px solid rgba(137,80,47,.3);
+ background:rgba(255,255,255,.55);
+ color:#89502f;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ animation:arrowFloat 1.7s ease-in-out infinite;
+}
+.swipe-hint svg{width:25px;height:25px}
+body.dark .swipe-hint{
+ background:#393027;
+ color:#d09a6c;
+ border-color:#514438;
+}
+@keyframes arrowFloat{
+ 0%,100%{transform:translate(-50%,0)}
+ 50%{transform:translate(-50%,8px)}
 }
 
-/* Main layout */
-#app{max-width:1120px;margin:auto;padding:20px 17px 45px}
+/* CONTROL RAIL */
+#sideControls{
+ position:fixed;
+ left:17px;
+ top:50%;
+ transform:translateY(-50%);
+ z-index:700;
+ display:flex;
+ flex-direction:column;
+ gap:11px;
+ align-items:center;
+}
+.rail-btn{
+ width:49px;
+ height:49px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ position:relative;
+ border:1px solid rgba(137,80,47,.25);
+ background:rgba(255,255,255,.72);
+ color:#68442e;
+ box-shadow:0 4px 15px rgba(45,32,22,.07);
+ backdrop-filter:blur(12px);
+ -webkit-backdrop-filter:blur(12px);
+ transition:background .2s,border-color .2s,transform .2s;
+}
+.rail-btn:hover{
+ background:#fff;
+ border-color:#89502f;
+ transform:translateY(-2px);
+}
+.rail-btn:nth-child(1){border-radius:11px 11px 5px 11px}
+.rail-btn:nth-child(2){border-radius:5px 12px 12px 12px}
+.rail-btn:nth-child(3){border-radius:12px 5px 12px 12px}
+.rail-btn:nth-child(4){border-radius:12px 12px 12px 5px}
+.rail-btn svg{width:21px;height:21px;stroke:currentColor}
+.rail-btn .rail-label{
+ position:absolute;
+ left:58px;
+ white-space:nowrap;
+ background:var(--panel);
+ color:var(--text);
+ border:1px solid var(--border);
+ padding:5px 9px;
+ font-size:12px;
+ opacity:0;
+ pointer-events:none;
+ transition:opacity .15s;
+}
+.rail-btn:hover .rail-label{opacity:1}
+body.dark .rail-btn{
+ background:rgba(57,48,39,.9);
+ color:#e1b68f;
+ border-color:#514438;
+}
+body.dark .rail-btn:hover{background:#493b30}
+#langBtn{font-size:12px;font-weight:800;letter-spacing:.3px}
+
+/* APP */
+#app{
+ max-width:1120px;
+ margin:auto;
+ padding:22px 17px 45px 82px;
+}
 header{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;margin-bottom:25px;flex-wrap:wrap
+ display:flex;
+ align-items:center;
+ justify-content:flex-end;
+ gap:12px;
+ margin-bottom:25px;
+ min-height:54px;
 }
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.iconbtn,.secondary{
- border:1px solid var(--border);background:var(--panel);
- color:var(--text);padding:9px 12px
-}
-.hero{
- background:#352a22;color:#fff;
- padding:29px;margin-bottom:22px;border:1px solid #49392d
-}
-.hero h1{font-size:29px;line-height:1.25;margin:0 0 9px}
-.hero p{margin:0;color:#e4d9cd}
+header .brand-logo{margin-right:auto}
+.hero{display:none!important}
 .search{
- width:100%;padding:14px;
- border:1px solid var(--border);background:var(--panel);
- color:var(--text);margin-bottom:18px
+ width:100%;
+ padding:14px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--text);
+ margin-bottom:18px
 }
 .section-title{
- display:flex;align-items:center;justify-content:space-between;
- gap:10px;margin:25px 0 13px
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ margin:25px 0 13px
 }
 .section-title h2{font-size:20px;margin:0}
 .muted{color:var(--muted);font-size:13px}
 .grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
  gap:12px
 }
 .tile{
- border:1px solid var(--border);background:var(--panel);
- color:var(--text);padding:17px;text-align:right;
- min-height:122px;display:block;width:100%
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--text);
+ padding:17px;
+ text-align:right;
+ min-height:122px;
+ display:block;
+ width:100%;
+ transition:border-color .2s,transform .2s,box-shadow .2s;
 }
-.tile:hover,.tool:hover{border-color:var(--accent)}
+.tile:hover,.tool:hover{
+ border-color:var(--accent);
+ transform:translateY(-2px);
+ box-shadow:var(--shadow);
+}
 .tile .symbol{display:block;margin-bottom:12px;color:var(--accent)}
 .tile strong{display:block;font-size:15px}
 .tile small{display:block;color:var(--muted);margin-top:5px}
 .tool-list{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
  gap:11px
 }
 .tool{
- background:var(--panel);border:1px solid var(--border);
- padding:15px;text-align:right;color:var(--text)
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:15px;
+ text-align:right;
+ color:var(--text);
+ transition:border-color .2s,transform .2s,box-shadow .2s;
 }
 .tool strong{display:block;margin-bottom:5px}
 .tool small{color:var(--muted)}
 .panel{
- background:var(--panel);border:1px solid var(--border);
- padding:19px;margin:14px 0
+ background:var(--panel);
+ border:1px solid var(--border);
+ padding:19px;
+ margin:14px 0
 }
 .back{
- background:none;border:0;color:var(--accent);
- font-weight:700;padding:9px 0
+ background:none;
+ border:0;
+ color:var(--accent);
+ font-weight:700;
+ padding:9px 0
 }
 .primary{
- background:var(--accent);color:white;border:1px solid var(--accent);
- padding:12px 17px;font-weight:700;margin:7px 4px 7px 0
+ background:var(--accent);
+ color:white;
+ border:1px solid var(--accent);
+ padding:12px 17px;
+ font-weight:700;
+ margin:7px 4px 7px 0
 }
 .primary:hover{filter:brightness(.9)}
+.secondary{
+ border:1px solid var(--border);
+ background:var(--panel);
+ color:var(--text);
+ padding:9px 12px
+}
 .danger{
- background:transparent;border:1px solid var(--danger);
- color:var(--danger);padding:7px 10px
+ background:transparent;
+ border:1px solid var(--danger);
+ color:var(--danger);
+ padding:7px 10px
 }
 .field,.search{
- border:1px solid var(--border);background:var(--panel2);
- color:var(--text);padding:12px;margin:7px 0;width:100%
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:var(--text);
+ padding:12px;
+ margin:7px 0;
+ width:100%
 }
 input[type=file]{
- width:100%;padding:13px;border:1px dashed var(--muted);
- color:var(--text);background:var(--panel2);margin:8px 0
+ width:100%;
+ padding:13px;
+ border:1px dashed var(--muted);
+ color:var(--text);
+ background:var(--panel2);
+ margin:8px 0
 }
 .drop{
- border:1px dashed var(--accent);padding:14px;
- margin:10px 0;text-align:center;color:var(--muted)
+ border:1px dashed var(--accent);
+ padding:14px;
+ margin:10px 0;
+ text-align:center;
+ color:var(--muted)
 }
 .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
 .row>*{flex:1;min-width:0}
 .result{
- padding:13px;background:var(--panel2);margin:10px 0;
+ padding:13px;
+ background:var(--panel2);
+ margin:10px 0;
  overflow-wrap:anywhere
 }
 .stat{
- display:inline-block;background:var(--panel2);
- border:1px solid var(--border);padding:6px 9px;
- margin:3px;font-size:13px
+ display:inline-block;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ padding:6px 9px;
+ margin:3px;
+ font-size:13px
 }
 .progress{height:7px;background:var(--border);overflow:hidden;margin:12px 0}
 .progress div{height:100%;width:0;background:var(--accent2)}
 .notice{
- border-right:3px solid var(--accent2);padding:11px;
- background:var(--panel2);font-size:13px;color:var(--muted)
+ border-right:3px solid var(--accent2);
+ padding:11px;
+ background:var(--panel2);
+ font-size:13px;
+ color:var(--muted)
 }
 .history-item{
- display:flex;justify-content:space-between;gap:10px;
- align-items:center;border-bottom:1px solid var(--border);padding:12px 0
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ align-items:center;
+ border-bottom:1px solid var(--border);
+ padding:12px 0
 }
 footer{
- border-top:1px solid var(--border);padding-top:22px;
- text-align:center;color:var(--muted);font-size:13px;margin-top:38px
+ border-top:1px solid var(--border);
+ padding-top:22px;
+ text-align:center;
+ color:var(--muted);
+ font-size:13px;
+ margin-top:38px
 }
-.footer-links{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-bottom:12px}
-footer button{background:none;border:0;color:var(--accent);text-decoration:underline}
+.footer-links{
+ display:flex;
+ justify-content:center;
+ gap:17px;
+ flex-wrap:wrap;
+ margin-bottom:12px
+}
+footer button{
+ background:none;
+ border:0;
+ color:var(--accent);
+ text-decoration:underline
+}
 
-/* Accessibility */
+/* ACCESSIBILITY */
 #accessButton{
- position:fixed;bottom:18px;left:18px;z-index:1000;
- background:#352a22;color:white;border:2px solid white;
- width:50px;height:50px;font-size:23px
+ position:fixed;
+ bottom:18px;
+ left:18px;
+ z-index:1000;
+ background:#352a22;
+ color:white;
+ border:2px solid white;
+ width:50px;
+ height:50px;
+ font-size:13px
 }
 #accessPanel{
- position:fixed;bottom:78px;left:18px;z-index:1001;
+ position:fixed;
+ bottom:78px;
+ left:18px;
+ z-index:1001;
  width:min(310px,calc(100vw - 36px));
- background:var(--panel);color:var(--text);
- border:2px solid var(--accent);padding:16px;
+ background:var(--panel);
+ color:var(--text);
+ border:2px solid var(--accent);
+ padding:16px;
  box-shadow:var(--shadow)
 }
 #accessPanel button{
- width:100%;padding:10px;margin:4px 0;
- border:1px solid var(--border);background:var(--panel2);color:var(--text)
+ width:100%;
+ padding:10px;
+ margin:4px 0;
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:var(--text)
 }
 body.high-contrast{
- --bg:#000;--panel:#000;--panel2:#111;
- --text:#fff;--muted:#fff;--border:#fff;
- --accent:#ffdf00;--accent2:#ffdf00
+ --bg:#000;
+ --panel:#000;
+ --panel2:#111;
+ --text:#fff;
+ --muted:#fff;
+ --border:#fff;
+ --accent:#ffdf00;
+ --accent2:#ffdf00
 }
 body.underline-links a,body.underline-links button:not(.primary){text-decoration:underline}
+
 @media(max-width:550px){
- #app{padding:14px 12px 35px}
- .hero{padding:21px}
- .hero h1{font-size:25px}
+ #app{padding:14px 12px 35px 70px}
  .brand-name{font-size:25px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rail-btn{width:43px;height:43px}
+ #sideControls{left:10px;gap:9px}
+ .splash-logo{width:110px;height:110px}
+ .splash-name{font-size:53px}
+ .splash-tag{font-size:17px}
+ .rail-btn .rail-label{display:none}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation:none!important;
+  transition:none!important
+ }
 }
 @media print{
- #accessButton,#accessPanel,header,footer,.back{display:none!important}
+ #accessButton,#accessPanel,#sideControls,header,footer,.back{display:none!important}
  body{background:white;color:black}
 }
 </style>
@@ -232,20 +461,61 @@ body.underline-links a,body.underline-links button:not(.primary){text-decoration
 
 <body>
 
+<!-- SIDE CONTROLS -->
+<nav id="sideControls" aria-label="בקרות האתר">
+
+ <button class="rail-btn" id="langBtn" onclick="toggleLanguage()" aria-label="שינוי שפה">
+ EN
+ <span class="rail-label">שפה</span>
+ </button>
+
+ <button class="rail-btn app-only hidden" onclick="showPage('favorites')" aria-label="מועדפים">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/>
+  </svg>
+  <span class="rail-label">מועדפים</span>
+ </button>
+
+ <button class="rail-btn" onclick="toggleTheme()" aria-label="שינוי בהירות">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round">
+   <circle cx="12" cy="12" r="4"/>
+   <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+  </svg>
+  <span class="rail-label">בהירות</span>
+ </button>
+
+ <button class="rail-btn app-only hidden" onclick="showPage('history')" aria-label="היסטוריה">
+  <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/>
+   <path d="M3 3v5h5"/>
+   <path d="M12 7v5l3 2"/>
+  </svg>
+  <span class="rail-label">היסטוריה</span>
+ </button>
+
+</nav>
+
+<!-- SPLASH SCREEN -->
 <section id="splash">
  <div class="splash-inner">
-  <svg class="splash-logo" viewBox="0 0 100 100" aria-label="סמל פרלין BonBon" role="img">
+  <svg class="splash-logo" viewBox="0 0 100 100" aria-label="סמל BonBon" role="img">
    <path d="M17 58 Q13 25 50 15 Q87 25 83 58 Q80 87 50 88 Q20 87 17 58Z" fill="#533120"/>
    <path d="M23 40 Q50 22 77 40 M20 52 Q50 34 80 52" fill="none" stroke="#c18b57" stroke-width="4"/>
    <ellipse cx="50" cy="87" rx="30" ry="3" fill="#b9a18a" opacity=".5"/>
   </svg>
+
   <div class="splash-name">Bon<span>Bon</span></div>
-  <div class="splash-tag">כלים דיגיטליים. פשוט לעבוד.</div>
-  <p>כלים שימושיים לקבצים, תמונות, סרטונים וטקסט.</p>
-  <button class="enter" onclick="enterApp()">כניסה לאתר</button>
+  <div class="splash-tag">ארגז כלים דיגיטלי</div>
  </div>
+
+ <button class="swipe-hint" onclick="enterApp()" aria-label="כניסה לאתר">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M12 4v16M5 13l7 7 7-7"/>
+  </svg>
+ </button>
 </section>
 
+<!-- MAIN APP -->
 <main id="app" class="hidden">
 
 <header>
@@ -256,19 +526,9 @@ body.underline-links a,body.underline-links button:not(.primary){text-decoration
   </svg>
   <div class="brand-name">Bon<span>Bon</span></div>
  </div>
- <div class="actions">
-  <button class="iconbtn" onclick="toggleTheme()" aria-label="החלפת ערכת צבעים">◐</button>
-  <button class="iconbtn" onclick="toggleLanguage()" id="langBtn">EN</button>
-  <button class="iconbtn" onclick="showPage('favorites')" aria-label="מועדפים">☆</button>
-  <button class="iconbtn" onclick="showPage('history')" aria-label="היסטוריה">היסטוריה</button>
- </div>
 </header>
 
 <div id="home">
- <section class="hero">
-  <h1 id="heroTitle">כלי עבודה דיגיטליים במקום אחד</h1>
-  <p id="heroText">כלים שימושיים לעבודה עם תמונות, סרטונים, מסמכים וקבצים.</p>
- </section>
 
  <input class="search" id="search" placeholder="חיפוש כלי..." aria-label="חיפוש כלי" oninput="renderSearch()">
 
@@ -363,20 +623,32 @@ const translations={
 function name(x){return x[lang]||x.he}
 function tr(k){return translations[lang][k]||k}
 
+/* SPLASH AND SWIPE */
 function enterApp(){
  $("splash").classList.add("hidden");
  $("app").classList.remove("hidden");
- localStorage.bbEntered="1";
+ document.querySelectorAll(".app-only").forEach(x=>x.classList.remove("hidden"));
  renderHome();
 }
-if(localStorage.bbEntered==="1")enterApp();
 
+let touchStartY=0;
+$("splash").addEventListener("touchstart",e=>{
+ touchStartY=e.touches[0].clientY;
+},{passive:true});
+
+$("splash").addEventListener("touchend",e=>{
+ let endY=e.changedTouches[0].clientY;
+ if(touchStartY-endY>65)enterApp();
+},{passive:true});
+
+/* Theme */
 function toggleTheme(){
  document.body.classList.toggle("dark");
  localStorage.bbTheme=document.body.classList.contains("dark")?"dark":"light";
 }
 if(localStorage.bbTheme==="dark")document.body.classList.add("dark");
 
+/* Language */
 function toggleLanguage(){
  lang=lang==="he"?"en":"he";
  localStorage.bbLang=lang;
@@ -385,11 +657,12 @@ function toggleLanguage(){
  $("langBtn").textContent=lang==="he"?"EN":"עברית";
  renderHome();
 }
+$("langBtn").textContent=lang==="he"?"EN":"עברית";
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="he"?"rtl":"ltr";
 
+/* HOME */
 function renderHome(){
- $("heroTitle").textContent=tr("home");
- $("heroText").textContent=tr("desc");
- $("search").placeholder=tr("search");
  $("categories").innerHTML=cats.map(c=>`
  <button class="tile" onclick="openCategory('${c.id}')">
  <span class="symbol" aria-hidden="true">${c.icon}</span>
@@ -874,7 +1147,7 @@ function formatSize(n){
  return(n/1024**3).toFixed(2)+" GB";
 }
 
-/* Accessibility */
+/* ACCESSIBILITY */
 function toggleAccess(){
  let p=$("accessPanel"),b=$("accessButton");
  p.classList.toggle("hidden");
